@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <!-- Center Origin Golden Sphere -->
+ <!-- Z Axis (Blue - Vertical) -->
+ <line x1="16" y1="16" x2="16" y2="4" stroke="#001a33" stroke-width="3.4" stroke-linecap="round"/>
+ <line x1="16" y1="16" x2="16" y2="4" stroke="#00b0ff" stroke-width="2.2" stroke-linecap="round"/>
+ <polygon points="16,2 13.5,6 18.5,6" fill="#00e5ff" stroke="#001a33" stroke-width="0.6"/>
+ <!-- X Axis (Red - Bottom Right) -->
+ <line x1="16" y1="16" x2="27" y2="23" stroke="#330000" stroke-width="3.4" stroke-linecap="round"/>
+ <line x1="16" y1="16" x2="27" y2="23" stroke="#f44336" stroke-width="2.2" stroke-linecap="round"/>
+ <polygon points="29,24.5 24.5,22 26.5,25.5" fill="#ff5252" stroke="#330000" stroke-width="0.6"/>
+ <!-- Y Axis (Green - Bottom Left) -->
+ <line x1="16" y1="16" x2="5" y2="23" stroke="#003311" stroke-width="3.4" stroke-linecap="round"/>
+ <line x1="16" y1="16" x2="5" y2="23" stroke="#4caf50" stroke-width="2.2" stroke-linecap="round"/>
+ <polygon points="3,24.5 5.5,25.5 7.5,22" fill="#69f0ae" stroke="#003311" stroke-width="0.6"/>
+ <!-- Origin Center Ball -->
+ <circle cx="16" cy="16" r="3.2" fill="#212121"/>
+ <circle cx="16" cy="16" r="2.4" fill="#ffd54f" stroke="#ffffff" stroke-width="0.8"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-main { fill: #e4e4e7; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; }
+ .node-amber { fill: #d97724; stroke: none; }
+ .node-neutral { fill: #e4e4e7; stroke: none; }
+ .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ </style>
+ <path d="M 4,25 Q 10,21 15,23 T 23,25" class="stroke-secondary"/>
+ <path d="M 4,20 Q 11,13 17,17 T 23,19" class="stroke-main"/>
+ <path d="M 5,14 Q 12,8 18,11 T 23,13" class="stroke-accent"/>
+ <circle cx="12" cy="8" r="1.8" class="fill-accent"/>
+ <rect x="26" y="6" width="3" height="20" rx="1.5" class="stroke-secondary"/>
+ <rect x="26.5" y="7" width="2" height="5" rx="0.5" fill="#ef4444"/>
+ <rect x="26.5" y="13" width="2" height="6" rx="0.5" fill="#d97724"/>
+ <rect x="26.5" y="20" width="2" height="5" rx="0.5" fill="#3b82f6"/>
+</svg>

@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to **DegMill** will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-19
+
+### Added
+- Initial public open-source release under **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**.
+- **2D Vector CAD:** Polylines, lines, rectangles, circles, ellipses, arcs, stars, polygons, cubic Bézier curves, TrueType and embedded single-line Hershey text, Node Editing (`N`), Vector Doctor, Clipper2 offsets and booleans, Dog-Bone/T-Bone fillets, Trim, Nesting, Envelope Distortion, DXF/SVG import and export, and built-in Vector Library.
+- **2D Bitmaps & 3D Reliefs:** Dual-grid Bitmap-to-Vector Tracer, Halftone patterns, Image-to-Relief heightfield conversion, Shape Editor (`F12`), Extrude, Two-Rail Sweep, Spin/Turn, Weave, Texture Generator, 5 interactive 3D Sculpt brushes, Front/Back double-sided relief stack, STL/OBJ and IGES/STEP (OpenCASCADE) import.
+- **2.5D & 3D CAM Engine:** 2D Profile (ramps, lead-in/out, 2D/3D bridges), 2D Pocket (Offset, Adaptive, Raster with island handling), V-Carve (medial axis / corner lift), Peck Drilling, 3D Relief Finishing, Z-Level Roughing, Feature Machining, Roundover, Toolpath Arc Fitting, and persistent SQLite Tool Database.
+- **Dexel 3D Simulation & Post-Processors:** Fast and animated 3D solid stock simulation, waste-material removal, Relief-from-Simulation, Toolpath Sanity Checker, and 12 customizable `.degpost` post-processor presets (GRBL, Mach3, LinuxCNC, Syntec, Generic G-Code, and legacy `.con` import).
+- **Interoperability & Desktop Experience:** Native `.deg` ZIP/JSON project format with universal Undo/Redo, read-only `.art`/`.rlf` import assistant, tiled 1:1/scaled PDF & sheet printing, bimodal Dark & Light themes, translations in `en_US`, `pt_BR`, and `es_ES`, Linux `.tar.gz`/`.deb`/APT repository packaging, Windows `x64`, and macOS (`Experimental`).

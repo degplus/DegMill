@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Online User Manual
+    url: https://degplus.github.io/DegMill/manual/
+    about: Read the DegMill documentation (English, Português, Español) before reporting a bug.
+  - name: Support / Questions (GitHub Discussions)
+    url: https://github.com/degplus/DegMill/discussions
+    about: Ask general usage questions, share CNC projects, or discuss post-processors.

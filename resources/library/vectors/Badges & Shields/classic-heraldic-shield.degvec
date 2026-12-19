@@ -1,0 +1,36 @@
+{
+  "format": "degmill-vector-asset",
+  "version": 1,
+  "name": "Classic Heraldic Shield",
+  "category": "Badges & Shields",
+  "layers": [
+    {
+      "name": "Classic Heraldic Shield",
+      "color": "#000000",
+      "visible": true,
+      "locked": false,
+      "polylines": [
+        {
+          "closed": true,
+          "groupId": 0,
+          "nodes": [
+            { "x": 60.0,  "y": 0.0,   "type": 0, "hasIn": true,  "hxIn": 96.0,  "hyIn": 24.0,  "hasOut": true,  "hxOut": 24.0,  "hyOut": 24.0,  "span": 2, "bulge": 0.0 },
+            { "x": 2.0,   "y": 124.0, "type": 1, "hasIn": true,  "hxIn": 3.0,   "hyIn": 72.0,  "hasOut": true,  "hxOut": 18.0,  "hyOut": 136.0, "span": 2, "bulge": 0.0 },
+            { "x": 60.0,  "y": 148.0, "type": 0, "hasIn": true,  "hxIn": 38.0,  "hyIn": 148.0, "hasOut": true,  "hxOut": 82.0,  "hyOut": 148.0, "span": 2, "bulge": 0.0 },
+            { "x": 118.0, "y": 124.0, "type": 1, "hasIn": true,  "hxIn": 102.0, "hyIn": 136.0, "hasOut": true,  "hxOut": 117.0, "hyOut": 72.0,  "span": 2, "bulge": 0.0 }
+          ]
+        },
+        {
+          "closed": true,
+          "groupId": 0,
+          "nodes": [
+            { "x": 60.0,  "y": 14.0,  "type": 0, "hasIn": true,  "hxIn": 30.0,  "hyIn": 34.0,  "hasOut": true,  "hxOut": 90.0,  "hyOut": 34.0,  "span": 2, "bulge": 0.0 },
+            { "x": 106.0, "y": 118.0, "type": 1, "hasIn": true,  "hxIn": 105.0, "hyIn": 74.0,  "hasOut": true,  "hxOut": 92.0,  "hyOut": 128.0, "span": 2, "bulge": 0.0 },
+            { "x": 60.0,  "y": 136.0, "type": 0, "hasIn": true,  "hxIn": 78.0,  "hyIn": 136.0, "hasOut": true,  "hxOut": 42.0,  "hyOut": 136.0, "span": 2, "bulge": 0.0 },
+            { "x": 14.0,  "y": 118.0, "type": 1, "hasIn": true,  "hxIn": 28.0,  "hyIn": 128.0, "hasOut": true,  "hxOut": 15.0,  "hyOut": 74.0,  "span": 2, "bulge": 0.0 }
+          ]
+        }
+      ]
+    }
+  ]
+}

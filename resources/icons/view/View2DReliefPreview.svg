@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-main { fill: #e4e4e7; }
+ .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; stroke: none; }
+ </style>
+ <!-- Shaded 3D relief hill silhouette (no vector rectangle frame) -->
+ <path d="M 3,25 C 7,25 8,10 13,10 C 18,10 19,25 23,25 Z" fill="#27272a" stroke="#a1a1aa" stroke-width="0.9" stroke-linejoin="round"/>
+ <path d="M 6,25 C 8.5,25 9.5,14 13,14 C 16.5,14 17.5,25 20,25 Z" fill="#a1a1aa" fill-opacity="0.45"/>
+ <path d="M 9.2,25 C 10.6,25 11.2,17.5 13,17.5 C 14.8,17.5 15.4,25 16.8,25 Z" class="fill-main" fill-opacity="0.72"/>
+ <line x1="3" y1="25" x2="23" y2="25" class="stroke-main"/>
+ <circle cx="13" cy="10" r="1.8" class="fill-accent"/>
+ <!-- Vertical grayscale ramp paired with View3DHeightSpectrum -->
+ <rect x="26" y="6" width="3" height="20" rx="1.5" class="stroke-secondary"/>
+ <rect x="26.5" y="7" width="2" height="5" rx="0.5" fill="#e4e4e7"/>
+ <rect x="26.5" y="13" width="2" height="6" rx="0.5" fill="#a1a1aa"/>
+ <rect x="26.5" y="20" width="2" height="5" rx="0.5" fill="#27272a"/>
+</svg>

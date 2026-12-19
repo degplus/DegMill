@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-main { fill: #e4e4e7; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; }
+ .node-amber { fill: #d97724; stroke: none; }
+ .node-neutral { fill: #e4e4e7; stroke: none; }
+ .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ </style>
+ <path d="M 21,7 A 10 10 0 1 1 9.5,23.5 A 11 11 0 0 0 21,7 Z" class="stroke-main" fill="none"/>
+ <circle cx="23" cy="9" r="1.5" class="fill-accent"/>
+ <circle cx="19" cy="5" r="1" class="fill-accent"/>
+</svg>

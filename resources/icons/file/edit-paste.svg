@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <!-- Clipboard Board -->
+ <rect x="5" y="5" width="22" height="24" rx="2"
+ fill="#5d4037" stroke="#271c19" stroke-width="1.8" stroke-linejoin="round"/>
+ <!-- Paper Sheet Attached -->
+ <rect x="8" y="9" width="16" height="18" rx="1"
+ fill="#ffffff" stroke="#90a4ae" stroke-width="0.8"/>
+ <line x1="11" y1="14" x2="21" y2="14" stroke="#0288d1" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="11" y1="18" x2="21" y2="18" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="11" y1="22" x2="17" y2="22" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+ <!-- Top Metallic Clamp -->
+ <rect x="11" y="3" width="10" height="5" rx="1"
+ fill="#cfd8dc" stroke="#263238" stroke-width="1.0"/>
+ <circle cx="16" cy="5.5" r="1.2" fill="#37474f"/>
+</svg>

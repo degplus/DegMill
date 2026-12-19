@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <defs>
+ <linearGradient id="arrowIn" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" stop-color="#00e5ff" />
+ <stop offset="100%" stop-color="#0277bd" />
+ </linearGradient>
+ </defs>
+ <!-- Document Page in Center/Right -->
+ <path d="M 9 4 L 21 4 L 27 10 L 27 28 L 9 28 Z" fill="#eceff1" stroke="#263238" stroke-width="1.8" stroke-linejoin="round"/>
+ <path d="M 21 4 L 21 10 L 27 10 Z" fill="#b0bec5" stroke="#263238" stroke-width="1.0"/>
+ <line x1="13" y1="14" x2="23" y2="14" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="13" y1="18" x2="23" y2="18" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="13" y1="22" x2="19" y2="22" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+ <!-- Bold Cyan Import Arrow pointing inside -->
+ <path d="M 3 16 L 10 16 L 10 12 L 17 17 L 10 22 L 10 18 L 3 18 Z" fill="#001824" stroke="#001824" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M 3 16 L 10 16 L 10 12 L 17 17 L 10 22 L 10 18 L 3 18 Z" fill="url(#arrowIn)" stroke="#ffffff" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <defs>
+ <linearGradient id="diskCasing" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" stop-color="#455a64" /><stop offset="50%" stop-color="#37474f" /><stop offset="100%" stop-color="#21272b" />
+ </linearGradient>
+ <linearGradient id="penBody" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" stop-color="#ffe082" /><stop offset="50%" stop-color="#ffb300" /><stop offset="100%" stop-color="#f57f17" />
+ </linearGradient>
+ </defs>
+ <path d="M 4 4 L 23 4 L 27 8 L 27 26 L 4 26 Z" fill="url(#diskCasing)" stroke="#101416" stroke-width="1.8" stroke-linejoin="round" />
+ <rect x="8" y="4" width="12" height="9" rx="0.5" fill="#cfd8dc" stroke="#37474f" stroke-width="0.8" />
+ <rect x="11" y="5" width="3.5" height="5" rx="0.5" fill="#263238" />
+ <rect x="7" y="15" width="14" height="9" rx="1" fill="#ffffff" stroke="#90a4ae" stroke-width="0.8" />
+ <rect x="7" y="15" width="14" height="2.5" fill="#0288d1" />
+ <!-- Golden CAD Pencil Drawing on Diskette -->
+ <g transform="translate(14, 11) rotate(45)">
+ <rect x="4" y="-3" width="14" height="6" rx="1" fill="url(#penBody)" stroke="#261202" stroke-width="1.0"/>
+ <path d="M 4 -3 L -1 0 L 4 3 Z" fill="#cfd8dc" stroke="#261202" stroke-width="1.0" stroke-linejoin="round"/>
+ <polygon points="-1,0 1,-1.5 1,1.5" fill="#212121"/>
+ <rect x="15" y="-3" width="4" height="6" rx="0.5" fill="#e57373" stroke="#261202" stroke-width="0.8"/>
+ </g>
+</svg>

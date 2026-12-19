@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .stroke-secondary { stroke: #a1a1aa; fill: none; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; stroke: none; }
+ .fill-surface { fill: #27272a; }
+ </style>
+ <rect x="5" y="10" width="22" height="16" rx="1.5" class="fill-surface"/>
+ <rect x="5" y="10" width="22" height="16" rx="1.5" class="stroke-main"/>
+ <path d="M 8,23 L 13,17 L 17,21 L 20,18 L 24,23" class="stroke-secondary"/>
+ <circle cx="11.5" cy="14.5" r="1.4" class="stroke-secondary"/>
+ <line x1="16" y1="4" x2="16" y2="14" class="stroke-accent"/>
+ <polygon points="13,11.5 19,11.5 16,15.5" class="fill-accent"/>
+</svg>

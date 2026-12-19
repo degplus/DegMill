@@ -1,0 +1,43 @@
+{
+    "degpost_version": 1,
+    "name": "G-Code - No Arcs (mm) (*.tap)",
+    "fileExtension": ".tap",
+    "description": "Standard G-Code with Linear Moves Only (mm)",
+    "unit": "mm",
+    "supportsArcs": false,
+    "supportsToolChange": false,
+    "headerLines": [
+        "([PROGRAM_NAME])",
+        "(Material Size) (X=[MATERIAL_X], Y=[MATERIAL_Y], Z=[MATERIAL_Z])",
+        "(Tool Number:[T]) ([TOOL_NAME])",
+        "G17 G21 G49 G80 G90 G91.1",
+        "G0 Z[HOME_Z]",
+        "M3 S[S]"
+    ],
+    "rapidFormat": "G0 X[X] Y[Y] Z[Z]",
+    "feedFormat": "G1 X[X] Y[Y] Z[Z] F[F]",
+    "arcCWFormat": "",
+    "arcCCWFormat": "",
+    "toolChangeLines": [
+        "G0 Z[SAFE_Z]",
+        "M5",
+        "(Tool Number:[T]) ([TOOL_DESCRIPTION])",
+        "T[T] M6",
+        "G43 H[T]",
+        "M3 S[S]"
+    ],
+    "footerLines": [
+        "M5",
+        "M30"
+    ],
+    "useLineNumbers": false,
+    "lineNumberStart": 10,
+    "lineNumberIncrement": 10,
+    "coordDecimals": 4,
+    "feedDecimals": 0,
+    "enableMistCoolant": false,
+    "enableFloodCoolant": false,
+    "enableSpindleDwell": false,
+    "spindleDwellSeconds": 0.0,
+    "enableToolChangePause": false
+}

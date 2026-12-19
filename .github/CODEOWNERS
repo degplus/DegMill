@@ -1,0 +1,7 @@
+# Protect frozen compatibility parsers and core licensing documents
+/src/io/LegacyArtReader.hpp @degplus
+/src/io/LegacyArtReader.cpp @degplus
+/src/io/BlowfishTables.hpp @degplus
+/LICENSE @degplus
+/TRADEMARKS.md @degplus
+/docs/packaging/CNC_SAFETY.txt @degplus

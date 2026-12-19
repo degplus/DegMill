@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <!-- Red Horseshoe Magnet -->
+ <g transform="translate(14, 15) rotate(-35) translate(-14, -15)">
+ <!-- Horseshoe Arc -->
+ <path d="M 7 19 A 9 9 0 0 1 21 19 L 21 13 L 17 13 L 17 19 A 5 5 0 0 0 11 19 L 11 13 L 7 13 Z"
+ fill="#d32f2f" stroke="#1a0000" stroke-width="2.2" stroke-linejoin="round"/>
+ <path d="M 7 19 A 9 9 0 0 1 21 19 L 21 13 L 17 13 L 17 19 A 5 5 0 0 0 11 19 L 11 13 L 7 13 Z"
+ fill="#f44336"/>
+ <!-- Silver Pole Tips -->
+ <rect x="7" y="10" width="4" height="4" fill="#cfd8dc" stroke="#263238" stroke-width="0.8"/>
+ <rect x="17" y="10" width="4" height="4" fill="#cfd8dc" stroke="#263238" stroke-width="0.8"/>
+ </g>
+ <!-- Magnetic Snap Sparks jumping to target node -->
+ <circle cx="25" cy="7" r="2.4" fill="#ffffff" stroke="#00e5ff" stroke-width="1.2"/>
+ <path d="M 20 8 L 22 10 M 23 12 L 25 10 M 26 4 L 27 6" stroke="#00e5ff" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-main { fill: #e4e4e7; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; }
+ .node-amber { fill: #d97724; stroke: none; }
+ .node-neutral { fill: #e4e4e7; stroke: none; }
+ .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ </style>
+
+ <!-- Primary vector arc with forward/reverse orientation arrows -->
+ <path d="M 6,21 C 6,11 26,11 26,21" class="stroke-main"/>
+ <circle cx="6" cy="21" r="2.2" class="node-neutral"/>
+ <circle cx="26" cy="21" r="2.2" class="node-amber"/>
+ <!-- Reversal arrowheads -->
+ <line x1="21" y1="6.5" x2="11" y2="6.5" class="stroke-accent"/>
+ <polygon points="9,6.5 13.5,4.2 13.5,8.8" class="fill-accent"/>
+ <line x1="11" y1="25.5" x2="21" y2="25.5" class="stroke-secondary"/>
+ <polygon points="23,25.5 18.5,23.2 18.5,27.8" class="fill-main"/>
+</svg>

@@ -1,0 +1,65 @@
+# Build directories
+build/
+dist/
+bin/
+lib/
+out/
+cmake-build-*/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+!.github/vcpkg-triplets/*.cmake
+
+# Object and binary files
+*.o
+*.obj
+!resources/library/**/*.obj
+!resources/library/*.obj
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+*.exe
+*.app
+
+# Qt specific
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.qmlc
+*.jsc
+.qmake.stash
+
+# IDE and editors
+.vscode/
+.vs/
+.idea/
+.cache/
+*.user
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+CMakeUserPresets.json
+compile_commands.json
+
+# Temporary and test outputs
+tmp/
+*.log
+*.gcode
+*.tap
+*.nc
+__pycache__/
+*.pyc
+scratch/
+*simulation*.png
+!docs/assets/screenshots/*.png
+sim_*.png

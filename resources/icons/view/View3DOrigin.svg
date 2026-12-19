@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Z Axis (Upward) -->
+  <line x1="16" y1="16" x2="16" y2="5" stroke="#e4e4e7" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="16,3 13.8,7.5 18.2,7.5" fill="#d97724"/>
+  <text x="19" y="8" font-size="6" font-weight="900" font-family="-apple-system, sans-serif" fill="#d97724">Z</text>
+
+  <!-- X Axis (30 deg southeast) -->
+  <line x1="16" y1="16" x2="26" y2="21.5" stroke="#e4e4e7" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="28,22.5 23.8,20.2 24.8,24.5" fill="#d97724"/>
+  <text x="26" y="19" font-size="6" font-weight="900" font-family="-apple-system, sans-serif" fill="#d97724">X</text>
+
+  <!-- Y Axis (30 deg southwest) -->
+  <line x1="16" y1="16" x2="6" y2="21.5" stroke="#e4e4e7" stroke-width="1.8" stroke-linecap="round"/>
+  <polygon points="4,22.5 7.2,24.5 8.2,20.2" fill="#d97724"/>
+  <text x="3" y="19" font-size="6" font-weight="900" font-family="-apple-system, sans-serif" fill="#d97724">Y</text>
+
+  <!-- Central Amber origin sphere with dark rim -->
+  <circle cx="16" cy="16" r="2.6" fill="#d97724" stroke="#18181b" stroke-width="0.8"/>
+</svg>

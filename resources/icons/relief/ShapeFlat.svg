@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-main { fill: #e4e4e7; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; }
+ .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ </style>
+ <rect x="6" y="12" width="20" height="11" class="fill-accent" fill-opacity="0.20"/>
+ <polyline points="6,23 6,12 26,12 26,23" class="stroke-main"/>
+ <line x1="6" y1="12" x2="26" y2="12" class="stroke-accent"/>
+ <line x1="3" y1="23" x2="29" y2="23" class="stroke-secondary"/>
+</svg>

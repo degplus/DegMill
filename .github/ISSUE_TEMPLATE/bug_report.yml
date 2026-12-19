@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report a bug, crash, or unexpected CAD/CAM/G-code behavior in DegMill
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue in DegMill!
+        Tip: In DegMill, you can click **Help → Report a Bug...** to pre-fill your environment details automatically, or **Help → About DegMill... → Copy System Info**.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: DegMill version, operating system, Qt version, and OpenGL renderer
+      placeholder: |
+        Application: DegMill v1.0.0
+        OS: ...
+        Qt: ...
+        OpenGL: ...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to reproduce the behavior
+      placeholder: |
+        1. Open/create a model...
+        2. Select tool/operation...
+        3. Click...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen (or expected toolpath/G-code behavior)
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened (screenshots, console output, or G-code snippet if applicable)
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety-check
+    attributes:
+      label: Safety & Privacy Check
+      options:
+        - label: I removed any personal paths/credentials and verified no private/copyrighted files are attached.
+          required: true

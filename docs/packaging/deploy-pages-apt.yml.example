@@ -1,0 +1,95 @@
+name: Deploy Website & APT Repository (GitHub Pages)
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build Static Site + Signed APT Repo
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage Public Website & User Manual
+        run: |
+          rm -rf _site _debs
+          mkdir -p _site _debs
+          cp -f docs/index.html docs/support.html _site/
+          cp -a docs/assets _site/
+          cp -a docs/manual _site/
+          touch _site/.nojekyll
+
+      - name: Install APT & GPG Packaging Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apt-utils gnupg curl jq
+
+      - name: Fetch .deb Assets & Build Signed APT Repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        run: |
+          RELEASES_JSON="$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${{ github.repository }}/releases?per_page=10" || echo "[]")"
+          mapfile -t DEB_URLS < <(printf '%s' "$RELEASES_JSON" | jq -r '.[].assets[]? | select(.name | endswith(".deb")) | .browser_download_url')
+
+          if [[ "${#DEB_URLS[@]}" -eq 0 ]]; then
+            echo "Notice: No .deb release assets found yet. Deploying website and manual without /apt."
+            exit 0
+          fi
+
+          if [[ -z "${APT_GPG_PRIVATE_KEY}" ]]; then
+            echo "Notice: APT_GPG_PRIVATE_KEY secret is not configured. Deploying website and manual without /apt."
+            exit 0
+          fi
+
+          for url in "${DEB_URLS[@]}"; do
+            fname="$(basename "$url")"
+            echo "Downloading $fname..."
+            curl -fsSL -L -o "_debs/${fname}" "$url"
+          done
+
+          GNUPGHOME="$(mktemp -d)"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          chmod 700 "$GNUPGHOME"
+          export GNUPGHOME
+
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          GPG_KEY_ID="$(gpg --list-secret-keys --with-colons | awk -F: '$1 == "fpr" { print $10; exit }')"
+          if [[ -z "$GPG_KEY_ID" ]]; then
+            echo "ERROR: Could not extract secret GPG key fingerprint from APT_GPG_PRIVATE_KEY." >&2
+            exit 1
+          fi
+
+          GPG_KEY_ID="$GPG_KEY_ID" GPG_PASSPHRASE="$APT_GPG_PASSPHRASE" \
+            ./scripts/build_apt_repo.sh _debs _site/apt
+
+          gpgv --keyring _site/apt/degmill-archive-keyring.gpg _site/apt/dists/stable/InRelease
+          gpgv --keyring _site/apt/degmill-archive-keyring.gpg _site/apt/dists/stable/Release.gpg _site/apt/dists/stable/Release
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

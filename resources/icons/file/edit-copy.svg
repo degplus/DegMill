@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <!-- Back Document -->
+ <rect x="9" y="4" width="16" height="19" rx="1.5"
+ fill="#b0bec5" stroke="#263238" stroke-width="1.8" stroke-linejoin="round"/>
+ <!-- Front Document -->
+ <rect x="5" y="8" width="16" height="19" rx="1.5"
+ fill="#eceff1" stroke="#263238" stroke-width="1.8" stroke-linejoin="round"/>
+ <!-- Inner CAD Cyan Stripe -->
+ <rect x="5" y="8" width="16" height="3.5" rx="0.5" fill="#0288d1"/>
+ <!-- Front Doc Lines -->
+ <line x1="8" y1="15" x2="18" y2="15" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="8" y1="19" x2="18" y2="19" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+ <line x1="8" y1="23" x2="14" y2="23" stroke="#90a4ae" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

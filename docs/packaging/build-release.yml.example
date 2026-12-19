@@ -1,0 +1,283 @@
+name: Build & Package Multiplatform Release
+
+# Manual on-demand trigger with per-OS checkboxes so releases can build
+# only the required platforms (Linux, Windows, macOS).
+on:
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: "Bundle version label (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+        type: string
+      build_linux:
+        description: "Build Linux x86_64 portable bundle"
+        type: boolean
+        required: false
+        default: false
+      build_windows:
+        description: "Build Windows x64 portable bundle"
+        type: boolean
+        required: false
+        default: true
+      build_macos:
+        description: "Build macOS Apple Silicon .app bundle"
+        type: boolean
+        required: false
+        default: false
+      run_tests:
+        description: "Run GeometryUnitTest before packaging"
+        type: boolean
+        required: false
+        default: true
+
+jobs:
+  linux-x64:
+    name: Linux (x86_64)
+    if: ${{ inputs.build_linux }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build patchelf \
+            qt6-base-dev qt6-svg-dev qt6-l10n-tools \
+            libocct-foundation-dev libocct-modeling-data-dev \
+            libocct-modeling-algorithms-dev libocct-data-exchange-dev \
+            libfreetype-dev libsqlite3-dev libboost-dev libomp-dev
+
+      - name: Configure & Build
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          if [[ "${{ inputs.run_tests }}" == "true" ]]; then
+            cmake --build build --target degmill test_geometry -j"$(nproc)"
+          else
+            cmake --build build --target degmill -j"$(nproc)"
+          fi
+
+      - name: Run Unit Tests
+        if: ${{ inputs.run_tests }}
+        run: |
+          QT_QPA_PLATFORM=offscreen ctest --test-dir build -R GeometryUnitTest --output-on-failure
+
+      - name: Package Portable Bundle & Audit Licenses
+        run: |
+          BUNDLE_NAME="DegMill-${{ inputs.version_tag }}-linux-x86_64" ./scripts/package_linux.sh
+
+      - name: Package Debian/Ubuntu .deb
+        run: |
+          VERSION="${{ inputs.version_tag }}" BUNDLE_NAME="DegMill-${{ inputs.version_tag }}-linux-x86_64" ./scripts/package_deb.sh
+
+      - name: Upload Linux Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: DegMill-${{ inputs.version_tag }}-linux-x86_64
+          path: dist/DegMill-${{ inputs.version_tag }}-linux-x86_64.tar.gz
+
+      - name: Upload Linux .deb Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: degmill-${{ inputs.version_tag }}-amd64-deb
+          path: dist/degmill_${{ inputs.version_tag }}_amd64.deb
+
+  windows-x64:
+    name: Windows (x64 MSVC)
+    if: ${{ inputs.build_windows }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC x64 environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Setup Python 3.12 (for install-qt-action)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Qt 6 (via install-qt-action)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          host: "windows"
+          target: "desktop"
+          arch: "win64_msvc2022_64"
+          setup-python: "false"
+          cache: "true"
+
+      - name: Restore vcpkg cache
+        id: cache-vcpkg
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            C:\vcpkg\installed\x64-windows-release
+            ~\AppData\Local\vcpkg\archives
+          key: vcpkg-win-x64-release-occt-ft-sqlite-boost-${{ hashFiles('.github/vcpkg-triplets/x64-windows-release.cmake') }}-v1
+
+      - name: Install non-Qt dependencies via vcpkg
+        if: steps.cache-vcpkg.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $vcpkgRoot = "C:\vcpkg"
+          if (!(Test-Path "$vcpkgRoot\vcpkg.exe")) {
+            throw "Expected vcpkg at $vcpkgRoot\vcpkg.exe"
+          }
+          & "$vcpkgRoot\vcpkg.exe" install `
+            --vcpkg-root="$vcpkgRoot" `
+            --triplet x64-windows-release `
+            --overlay-triplets="$PWD\.github\vcpkg-triplets" `
+            opencascade freetype sqlite3 boost-polygon zlib
+
+      - name: Save vcpkg cache
+        if: steps.cache-vcpkg.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            C:\vcpkg\installed\x64-windows-release
+            ~\AppData\Local\vcpkg\archives
+          key: vcpkg-win-x64-release-occt-ft-sqlite-boost-${{ hashFiles('.github/vcpkg-triplets/x64-windows-release.cmake') }}-v1
+
+      - name: Configure & Build
+        shell: pwsh
+        run: |
+          $vcpkgRoot = "C:\vcpkg"
+          $env:VCPKG_ROOT = $vcpkgRoot
+          if (!(Test-Path "$vcpkgRoot\installed\x64-windows-release\include\sqlite3.h")) {
+            throw "Missing sqlite3.h in $vcpkgRoot\installed\x64-windows-release"
+          }
+          $qtRoot = if ($env:QT_ROOT_DIR) { $env:QT_ROOT_DIR } elseif ($env:Qt6_DIR) { $env:Qt6_DIR } else { "" }
+          $cmakeArgs = @(
+            "-B", "build", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
+            "-DCMAKE_TOOLCHAIN_FILE=$vcpkgRoot/scripts/buildsystems/vcpkg.cmake",
+            "-DVCPKG_TARGET_TRIPLET=x64-windows-release"
+          )
+          if ($qtRoot) {
+            $cmakeArgs += "-DCMAKE_PREFIX_PATH=$qtRoot"
+          }
+          cmake @cmakeArgs
+          if (!(Select-String -Path "build\build.ninja" -Pattern "DEGMILL_HAS_OPENCASCADE" -Quiet)) {
+            throw "OpenCASCADE (DEGMILL_HAS_OPENCASCADE) was not enabled during CMake configure."
+          }
+          $targets = @("degmill")
+          if ("${{ inputs.run_tests }}" -eq "true") {
+            $targets += "test_geometry"
+          }
+          cmake --build build --target @targets
+
+      - name: Run Unit Tests
+        if: ${{ inputs.run_tests }}
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $qtRoot = if ($env:QT_ROOT_DIR) { $env:QT_ROOT_DIR } elseif ($env:Qt6_DIR) { $env:Qt6_DIR } else { "" }
+          $pathParts = @("C:\vcpkg\installed\x64-windows-release\bin")
+          if ($qtRoot) {
+            $pathParts = @("$qtRoot\bin") + $pathParts
+          }
+          $env:PATH = (($pathParts + @($env:PATH)) -join ";")
+          ctest --test-dir build -R GeometryUnitTest --output-on-failure
+
+      - name: Package Portable Bundle
+        shell: pwsh
+        run: |
+          $stage = "dist\DegMill-${{ inputs.version_tag }}-windows-x64"
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          cmake --install build --prefix $stage
+          $qtRoot = if ($env:QT_ROOT_DIR) { $env:QT_ROOT_DIR } elseif ($env:Qt6_DIR) { $env:Qt6_DIR } else { "" }
+          $windeployqt = ""
+          if ($qtRoot) {
+            $cand = Join-Path $qtRoot "bin\windeployqt6.exe"
+            if (Test-Path $cand) { $windeployqt = $cand }
+          }
+          if (!$windeployqt) {
+            $windeployqt = (Get-Command windeployqt6.exe, windeployqt.exe -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)
+          }
+          if (!$windeployqt) {
+            throw "Could not locate windeployqt6.exe or windeployqt.exe."
+          }
+          & $windeployqt --release --compiler-runtime --no-translations "$stage\DegMill.exe"
+          if ($qtRoot) {
+            if (Test-Path "$qtRoot\bin\Qt6Svg.dll") {
+              Copy-Item "$qtRoot\bin\Qt6Svg.dll" -Destination $stage -Force
+            }
+            foreach ($pair in @(
+              @{ src = "$qtRoot\plugins\iconengines\qsvgicon.dll"; dst = "$stage\iconengines" },
+              @{ src = "$qtRoot\plugins\imageformats\qsvg.dll"; dst = "$stage\imageformats" }
+            )) {
+              if (Test-Path $pair.src) {
+                New-Item -ItemType Directory -Path $pair.dst -Force | Out-Null
+                Copy-Item $pair.src -Destination $pair.dst -Force
+              }
+            }
+          }
+          if ($env:VCToolsRedistDir -and (Test-Path $env:VCToolsRedistDir)) {
+            $redistX64 = Join-Path $env:VCToolsRedistDir "x64"
+            foreach ($dirPattern in @("Microsoft.VC*.CRT", "Microsoft.VC*.OpenMP")) {
+              Get-ChildItem -Path $redistX64 -Directory -Filter $dirPattern -ErrorAction SilentlyContinue | ForEach-Object {
+                Copy-Item (Join-Path $_.FullName "*.dll") -Destination $stage -Force -ErrorAction SilentlyContinue
+              }
+            }
+          }
+          Copy-Item "C:\vcpkg\installed\x64-windows-release\bin\*.dll" -Destination $stage -Force
+          if (!(Test-Path "$stage\LICENSE") -or !(Test-Path "$stage\CNC_SAFETY.txt") -or !(Test-Path "$stage\THIRD_PARTY_LICENSES.txt") -or !(Test-Path "$stage\licenses\LGPL-3.0.txt") -or !(Test-Path "$stage\licenses\LGPL-2.1.txt") -or !(Test-Path "$stage\licenses\OCCT_LGPL_EXCEPTION.txt") -or !(Test-Path "$stage\postp")) {
+            throw "Missing LICENSE, CNC_SAFETY.txt, THIRD_PARTY_LICENSES.txt, licenses/, or postp/ in Windows stage directory."
+          }
+          Compress-Archive -Path "$stage\*" -DestinationPath "dist\DegMill-${{ inputs.version_tag }}-windows-x64.zip" -Force
+
+      - name: Upload Windows Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: DegMill-${{ inputs.version_tag }}-windows-x64
+          path: dist/DegMill-${{ inputs.version_tag }}-windows-x64.zip
+
+  macos-arm64:
+    name: macOS (Apple Silicon)
+    if: ${{ inputs.build_macos }}
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Homebrew dependencies
+        run: |
+          brew update
+          brew install cmake ninja qt@6 opencascade freetype sqlite boost libomp
+
+      - name: Configure & Build
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$(brew --prefix qt@6);$(brew --prefix opencascade);$(brew --prefix freetype);$(brew --prefix sqlite)"
+          if [[ "${{ inputs.run_tests }}" == "true" ]]; then
+            cmake --build build --target degmill test_geometry
+          else
+            cmake --build build --target degmill
+          fi
+
+      - name: Run Unit Tests
+        if: ${{ inputs.run_tests }}
+        run: |
+          QT_QPA_PLATFORM=offscreen ctest --test-dir build -R GeometryUnitTest --output-on-failure
+
+      - name: Package Portable .app Bundle
+        run: |
+          STAGE="dist/DegMill-${{ inputs.version_tag }}-macos"
+          rm -rf "$STAGE"
+          cmake --install build --prefix "$STAGE"
+          "$(brew --prefix qt@6)/bin/macdeployqt" "$STAGE/DegMill.app" -always-overwrite
+          mkdir -p "$STAGE/DegMill.app/Contents/Resources/postp"
+          cp -f postp/*.degpost "$STAGE/DegMill.app/Contents/Resources/postp/"
+          cp -f LICENSE docs/packaging/CNC_SAFETY.txt docs/packaging/THIRD_PARTY_LICENSES.txt "$STAGE/"
+          cp -R docs/packaging/licenses "$STAGE/"
+          cp -f LICENSE docs/packaging/CNC_SAFETY.txt docs/packaging/THIRD_PARTY_LICENSES.txt "$STAGE/DegMill.app/Contents/Resources/"
+          cp -R docs/packaging/licenses "$STAGE/DegMill.app/Contents/Resources/"
+          (cd dist && zip -r -y "DegMill-${{ inputs.version_tag }}-macos.zip" "DegMill-${{ inputs.version_tag }}-macos")
+
+      - name: Upload macOS Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: DegMill-${{ inputs.version_tag }}-macos
+          path: dist/DegMill-${{ inputs.version_tag }}-macos.zip

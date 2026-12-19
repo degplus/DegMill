@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-main { fill: #e4e4e7; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; }
+ .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ .stroke-dashed-secondary { stroke: #a1a1aa; stroke-width: 0.9; stroke-dasharray: 2.2, 2.2; fill: none; }
+ </style>
+ <polygon points="16,8 28,23 4,23" class="fill-accent" fill-opacity="0.20"/>
+ <polygon points="16,8 28,23 4,23" class="stroke-main"/>
+ <polyline points="9,23 16,13 23,23" class="stroke-accent"/>
+ <line x1="16" y1="8" x2="16" y2="23" class="stroke-dashed-secondary"/>
+ <line x1="3" y1="23" x2="29" y2="23" class="stroke-secondary"/>
+</svg>

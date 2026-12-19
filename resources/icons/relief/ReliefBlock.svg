@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-accent { fill: #d97724; stroke: none; }
+  .node-amber { fill: #d97724; stroke: none; }
+  .stroke-secondary { stroke: #a1a1aa; fill: none; stroke-width: 0.85; stroke-linecap: round; stroke-linejoin: round; }
+ </style>
+ <polygon points="16,15 28,21 16,27 4,21" class="stroke-main"/>
+ <polygon points="16,7 22,12 16,15 10,12" class="fill-accent" fill-opacity="0.20"/>
+ <polygon points="16,7 22,12 16,15 10,12" class="stroke-accent"/>
+ <line x1="10" y1="12" x2="4" y2="21" class="stroke-accent"/>
+ <line x1="22" y1="12" x2="28" y2="21" class="stroke-accent"/>
+ <line x1="16" y1="15" x2="16" y2="27" class="stroke-secondary"/>
+ <circle cx="16" cy="7" r="1.7" class="node-amber"/>
+</svg>

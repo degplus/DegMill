@@ -1,0 +1,222 @@
+DEGMILL — THIRD-PARTY SOFTWARE LICENSES AND ATTRIBUTIONS
+==========================================================
+
+DegMill is distributed under the GNU General Public License v3.0 or later
+(GPL-3.0-or-later) with dynamically linked LGPL dependencies and permissive
+open-source components. No external GPL-incompatible dependencies are used.
+
+Summary of Included Third-Party Components:
+1. Qt 6 Framework                       — GNU LGPL v3.0 (dynamically linked)
+2. OpenCASCADE Technology (OCCT)        — GNU LGPL v2.1 + OCCT Exception (dynamically linked)
+3. FreeType                             — FreeType License (FTL) / GNU GPL v2+
+4. Hershey Vector Fonts (1967)          — Public Domain / Liberal attribution
+5. Clipper2                             — Boost Software License 1.0 (BSL-1.0)
+6. Boost (Boost.Polygon)                — Boost Software License 1.0 (BSL-1.0)
+7. miniz                                — MIT License
+8. nlohmann/json                        — MIT License
+9. SQLite3                              — Public Domain
+10. zlib                                — zlib License
+11. OpenMP & Compiler Runtimes          — GCC Runtime Library Exception v3.1 / MSVC Runtime
+
+------------------------------------------------------------------------------
+1. Qt 6 (LGPL-3.0)
+------------------------------------------------------------------------------
+Project URL: https://www.qt.io/
+Source Code: https://download.qt.io/official_releases/qt/
+
+DegMill dynamically links against Qt 6 libraries (Qt6Core, Qt6Gui, Qt6Widgets,
+Qt6OpenGL, Qt6OpenGLWidgets, Qt6PrintSupport, Qt6Svg, and Qt6 platform plugins).
+In compliance with the GNU Lesser General Public License v3.0 (LGPL-3.0),
+the Qt shared libraries are provided separately in the application directory /
+lib folder and may be replaced by the user with compatible builds.
+
+Full LGPL-3.0 text is distributed locally in `licenses/LGPL-3.0.txt` (and
+online at https://www.gnu.org/licenses/lgpl-3.0.txt).
+
+------------------------------------------------------------------------------
+2. OpenCASCADE Technology (OCCT) (LGPL-2.1 with OCCT Exception)
+------------------------------------------------------------------------------
+Project URL: https://dev.opencascade.org/
+Source Code: https://github.com/Open-Cascade-SAS/OCCT
+
+DegMill dynamically links against OpenCASCADE Technology libraries (TKernel,
+TKMath, TKG2d, TKG3d, TKGeomBase, TKBRep, TKGeomAlgo, TKTopAlgo, TKMesh,
+TKXSBase, TKDE, TKDESTEP, TKDEIGES, and runtime dependencies).
+Licensed under the GNU Lesser General Public License version 2.1 (LGPL-2.1)
+with the Open CASCADE Exception (version 1.0).
+
+Full LGPL-2.1 and exception texts are distributed locally in
+`licenses/LGPL-2.1.txt` and `licenses/OCCT_LGPL_EXCEPTION.txt` (and online
+at https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt).
+
+------------------------------------------------------------------------------
+3. FreeType (FTL — FreeType License / GNU GPL v2+)
+------------------------------------------------------------------------------
+Project URL: https://freetype.org/
+
+Dual-licensed under the FreeType License (FTL) and the GNU General Public
+License version 2 or later (GPL-2.0-or-later). Portions of this software are
+copyright © The FreeType Project (www.freetype.org). All rights reserved.
+
+------------------------------------------------------------------------------
+4. Hershey Vector Fonts (1967)
+------------------------------------------------------------------------------
+Embedded single-line font stroke tables (`HersheySans1.svg`,
+`HersheySerifMed.svg`, `HersheyScript1.svg`):
+- Originally created by Dr. A. V. Hershey while working at the U.S. National
+  Bureau of Standards (1967).
+- Coordinate representation format created by James Hurt, Cognition, Inc.,
+  900 Technology Park Drive, Billerica, MA 01821.
+- Adapted into SVG font format by Marty McGuire ("Hershey Fonts in SVG") and
+  extended/converted in 2011/2019 by Windell H. Oskay (Evil Mad Scientist).
+
+------------------------------------------------------------------------------
+5. Clipper2 (BSL-1.0)
+------------------------------------------------------------------------------
+Project URL: https://github.com/AngusJohnson/Clipper2
+
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Copyright (c) 2010-2025 Angus Johnson
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the "Software") to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:
+
+The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+------------------------------------------------------------------------------
+6. Boost (Boost.Polygon Voronoi) (BSL-1.0)
+------------------------------------------------------------------------------
+Project URL: https://www.boost.org/
+
+Boost Software License - Version 1.0 - August 17th, 2003
+(Same license text as Section 5 above; Copyright Boost.Polygon authors.)
+
+------------------------------------------------------------------------------
+7. miniz (MIT License)
+------------------------------------------------------------------------------
+Project URL: https://github.com/richgel999/miniz
+Note: DegMill includes a lightweight API-compatible miniz ZIP wrapper implemented over zlib, retaining the MIT attribution below.
+
+The MIT License (MIT)
+Copyright (c) 2013-2014 RAD Game Tools and Valve Software
+Copyright (c) 2010-2014 Rich Geldreich and Tenacious Software LLC
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and accompanying documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+------------------------------------------------------------------------------
+8. nlohmann/json (MIT License)
+------------------------------------------------------------------------------
+Project URL: https://github.com/nlohmann/json
+Note: DegMill includes a lightweight API-compatible nlohmann/json header implementation, retaining the MIT attribution below.
+
+MIT License
+Copyright (c) 2013-2022 Niels Lohmann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and accompanying documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+------------------------------------------------------------------------------
+9. SQLite3 (Public Domain)
+------------------------------------------------------------------------------
+Project URL: https://www.sqlite.org/
+SQLite is dedicated to the Public Domain by its authors.
+
+------------------------------------------------------------------------------
+10. zlib (zlib License)
+------------------------------------------------------------------------------
+Project URL: https://zlib.net/
+Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler
+
+This software is provided 'as-is', without any express or implied warranty.
+In no event will the authors be held liable for any damages arising from the
+use of this software. Permission is granted to anyone to use this software for
+any purpose, including commercial applications, and to alter it and
+redistribute it freely, subject to the following restrictions:
+1. The origin of this software must not be misrepresented; you must not claim
+   that you wrote the original software.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+
+------------------------------------------------------------------------------
+11. OpenMP & Compiler Runtimes (GCC Runtime Library Exception / MSVC)
+------------------------------------------------------------------------------
+Project URL: https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html
+On Linux and macOS, GCC runtime libraries (`libstdc++`, `libgcc_s`, `libgomp`)
+are linked under the GCC Runtime Library Exception v3.1.
+On Windows, pre-built releases include the standard Microsoft Visual C++ and
+OpenMP runtime libraries (`vcomp140.dll`, `vcruntime140*.dll`, `msvcp140*.dll`)
+as System Libraries under Section 1 of the GNU GPL v3.
+
+------------------------------------------------------------------------------
+12. Bundled Transitive Runtime Libraries
+------------------------------------------------------------------------------
+Depending on the target platform, portable binary packages may also bundle
+the following open-source transitive support libraries required at runtime by
+Qt 6, OpenCASCADE, or FreeType:
+
+- oneTBB (libtbb / libtbbmalloc)       — Apache License 2.0
+- ICU (libicu*)                         — Unicode License v3 / ICU License
+- libpng                                — libpng License
+- libjpeg-turbo                         — IJG / Modified BSD-3-Clause
+- HarfBuzz                              — MIT License (Old MIT)
+- Brotli                                — MIT License
+- Zstandard (zstd)                      — BSD-3-Clause License
+- PCRE2                                 — BSD-3-Clause License
+- double-conversion                     — BSD-3-Clause License
+- md4c                                  — MIT License
+- bzip2                                 — bzip2 License
+- libb2 (BLAKE2)                        — CC0-1.0 (Public Domain)
+- graphite2                             — MIT / LGPL-2.1+ / MPL-2.0
+- liblzma (XZ Utils)                    — 0BSD / Public Domain
+- liblz4                                — BSD-2-Clause License
+- libbsd / libmd                        — BSD / ISC License

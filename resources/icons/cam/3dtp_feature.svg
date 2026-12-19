@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-main { fill: #e4e4e7; }
+  .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-accent { fill: #d97724; }
+  .fill-stock { fill: #27272a; }
+  .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.9; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ </style>
+ <g class="cam-cutter">
+  <rect x="3" y="1" width="4" height="8" rx="0.5" class="fill-main"/>
+  <rect x="3" y="9" width="4" height="4" rx="0.5" class="fill-accent"/>
+ </g>
+ <polygon points="5,22 17,28 29,22 29,25 17,31 5,25" class="stroke-secondary"/>
+ <polygon points="5,22 17,28 29,22 17,16" class="fill-stock stroke-main"/>
+ <path d="M 11,17 L 11,9 L 22,9 L 22,12.5 L 15,12.5 L 15,15.5 L 20.5,15.5 L 20.5,18.5 L 15,18.5 L 15,21.5 L 11,21.5 Z" class="fill-accent" fill-opacity="0.28"/>
+ <path d="M 11,17 L 11,9 L 22,9 L 22,12.5 L 15,12.5 L 15,15.5 L 20.5,15.5 L 20.5,18.5 L 15,18.5 L 15,21.5 L 11,21.5 Z" class="stroke-accent"/>
+</svg>

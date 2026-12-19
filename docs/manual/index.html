@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DegMill User Manual — Parameter Reference &amp; CAD/CAM Documentation</title>
+  <meta name="description" content="Complete parameter-by-parameter reference manual for DegMill 1.0.0: 2D vectors, 3D relief modeling, SQLite tools, CAM strategies, Dexel simulation, .degpost post-processors, and keyboard shortcuts." />
+  <link rel="icon" type="image/png" href="../assets/img/degmill_symbol_transp.png" />
+  <link rel="stylesheet" href="./manual.css" />
+  <script src="./data/registry.js" defer></script>
+  <script src="./data/en/ui.js" defer></script>
+  <script src="./data/en/mod01.js" defer></script>
+  <script src="./data/en/mod02.js" defer></script>
+  <script src="./data/en/mod03.js" defer></script>
+  <script src="./data/en/mod04.js" defer></script>
+  <script src="./data/en/mod05.js" defer></script>
+  <script src="./data/en/mod06.js" defer></script>
+  <script src="./data/en/mod07.js" defer></script>
+  <script src="./data/pt/ui.js" defer></script>
+  <script src="./data/pt/mod01.js" defer></script>
+  <script src="./data/pt/mod02.js" defer></script>
+  <script src="./data/pt/mod03.js" defer></script>
+  <script src="./data/pt/mod04.js" defer></script>
+  <script src="./data/pt/mod05.js" defer></script>
+  <script src="./data/pt/mod06.js" defer></script>
+  <script src="./data/pt/mod07.js" defer></script>
+  <script src="./data/es/ui.js" defer></script>
+  <script src="./data/es/mod01.js" defer></script>
+  <script src="./data/es/mod02.js" defer></script>
+  <script src="./data/es/mod03.js" defer></script>
+  <script src="./data/es/mod04.js" defer></script>
+  <script src="./data/es/mod05.js" defer></script>
+  <script src="./data/es/mod06.js" defer></script>
+  <script src="./data/es/mod07.js" defer></script>
+  <script src="./manual.js" defer></script>
+</head>
+<body>
+  <header class="manual-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button type="button" class="drawer-toggle" id="drawer-toggle" aria-expanded="false" aria-controls="chapter-sidebar" aria-label="Chapters">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="../" class="brand-link" id="brand-home-link">
+          <img src="../assets/img/degmill_logo_dark_transp.png" alt="DegMill Logo" />
+          <span class="brand-badge" id="ui-badge">User Manual</span>
+        </a>
+        <a href="../" class="topbar-home" id="ui-home-link">Back to Home</a>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="search-trigger" id="search-trigger">
+          <span class="search-trigger-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span id="ui-search-btn">Search manual...</span>
+          </span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT-BR</button>
+          <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="manual-shell">
+    <aside class="chapter-sidebar" id="chapter-sidebar" aria-label="Manual Modules">
+      <p class="sidebar-heading" id="ui-chapters-title">Reference Modules</p>
+      <nav class="chapter-nav" id="chapter-nav"></nav>
+    </aside>
+
+    <main class="manual-article" id="manual-article" tabindex="-1">
+      <div class="article-header">
+        <span class="chapter-kicker">Reference Manual</span>
+        <h1>DegMill Technical Parameter Reference (v1.0.0)</h1>
+        <p class="article-lead">Modular, parameter-by-parameter technical reference covering Preferences, Model Setup, 2D Vector CAD, 3D Relief &amp; Sculpting, Tool Database, CAM Strategies, Dexel Simulation, <code>.degpost</code> Post-Processors, and Keyboard Shortcuts.</p>
+      </div>
+    </main>
+
+    <aside class="toc-sidebar" aria-label="On this page">
+      <p class="toc-heading" id="ui-toc-title">On this page</p>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <footer class="manual-footer">
+    <div class="footer-inner">
+      <span id="ui-footer-copy">Copyright (C) 2026 DegPlus — Free &amp; Open-Source Software</span>
+      <div class="footer-links">
+        <a href="https://github.com/degplus/DegMill/blob/main/LICENSE" target="_blank" rel="noopener" id="ui-footer-license">GNU GPL v3+</a>
+        <a href="https://github.com/degplus/DegMill" target="_blank" rel="noopener" id="ui-footer-repo">GitHub Repository</a>
+        <a href="https://github.com/degplus/DegMill/issues" target="_blank" rel="noopener" id="ui-footer-bugs">Report a Bug</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <h2 id="search-dialog-title" class="sr-only">Search DegMill User Manual</h2>
+    <div class="search-modal-header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52525b" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="search-input" class="search-modal-input" autocomplete="off" autofocus placeholder="Type a feature, toolpath, .degpost placeholder, or shortcut..." aria-label="Search manual" />
+      <button type="button" id="search-close-btn" class="search-close-btn">Esc</button>
+    </div>
+    <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+    <div class="search-modal-footer">
+      <span id="ui-search-hint">Use ↑ ↓ to navigate, Enter to jump, Esc to close</span>
+      <span>DegMill v1.0.0</span>
+    </div>
+  </dialog>
+</body>
+</html>

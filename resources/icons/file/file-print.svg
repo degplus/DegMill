@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-accent { fill: #d97724; stroke: none; }
+  .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+ </style>
+ <path d="M 9 11 L 9 5 L 23 5 L 23 11" class="stroke-main"/>
+ <rect x="4" y="11" width="24" height="11" rx="2.5" class="stroke-main"/>
+ <rect x="9" y="18" width="14" height="9" rx="1" class="stroke-main"/>
+ <line x1="12" y1="21.5" x2="20" y2="21.5" class="stroke-accent"/>
+ <line x1="12" y1="24.2" x2="18" y2="24.2" class="stroke-accent"/>
+ <circle cx="23.5" cy="14.5" r="1.4" class="fill-accent"/>
+</svg>

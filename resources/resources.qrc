@@ -1,0 +1,277 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/icons">
+        <file>icons/SimulationPlay.svg</file>
+        <file>icons/sim/DeleteWaste.svg</file>
+        <file>icons/cam/2dtp_drill.svg</file>
+        <file>icons/cam/2dtp_pocket.svg</file>
+        <file>icons/cam/2dtp_profile.svg</file>
+        <file>icons/cam/2dtp_roundover.svg</file>
+        <file>icons/cam/2dtp_vcarve.svg</file>
+        <file>icons/cam/3dtp_feature.svg</file>
+        <file>icons/cam/3dtp_relief.svg</file>
+        <file>icons/cam/3dtp_roughing.svg</file>
+        <file>icons/cam/bridge_2d.svg</file>
+        <file>icons/cam/bridge_3d.svg</file>
+        <file>icons/cam/bridge_length.svg</file>
+        <file>icons/cam/bridge_start_point.svg</file>
+        <file>icons/cam/bridge_thickness.svg</file>
+        <file>icons/cam/tool_ball_nose.svg</file>
+        <file>icons/cam/tool_bull_nose.svg</file>
+        <file>icons/cam/tool_drill.svg</file>
+        <file>icons/cam/tool_end_mill.svg</file>
+        <file>icons/cam/tool_engraving.svg</file>
+        <file>icons/cam/tool_form.svg</file>
+        <file>icons/cam/tool_roundover.svg</file>
+        <file>icons/cam/tool_tapered_ball_nose.svg</file>
+        <file>icons/cam/tool_vbit.svg</file>
+        <file>icons/cam/cam-simulate.svg</file>
+        <file>icons/cam/sim-selected.svg</file>
+        <file>icons/cam/SimulationFast.svg</file>
+        <file>icons/cam/SimulationPlay.svg</file>
+        <file>icons/cam/SimulationPlayAll.svg</file>
+        <file>icons/cam/SimulationReset.svg</file>
+        <file>icons/cam/SimulationSelect.svg</file>
+        <file>icons/cam/ToolDatabase.svg</file>
+        <file>icons/cam/toolpath-feeds.svg</file>
+        <file>icons/cam/toolpath-rapids.svg</file>
+        <file>icons/cam/toolpath-recalculate.svg</file>
+        <file>icons/cam/toolpath-summary.svg</file>
+        <file>icons/file/doc-export.svg</file>
+        <file>icons/file/doc-import.svg</file>
+        <file>icons/file/doc-new.svg</file>
+        <file>icons/file/doc-open.svg</file>
+        <file>icons/file/doc-save-as.svg</file>
+        <file>icons/file/doc-save.svg</file>
+        <file>icons/file/edit-copy.svg</file>
+        <file>icons/file/edit-cut.svg</file>
+        <file>icons/file/edit-delete.svg</file>
+        <file>icons/file/file-export-pdf.svg</file>
+        <file>icons/file/file-print.svg</file>
+        <file>icons/common/check.svg</file>
+        <file>icons/common/radio-dot.svg</file>
+        <file>icons/common/spin-up.svg</file>
+        <file>icons/common/spin-up-hover.svg</file>
+        <file>icons/common/spin-down.svg</file>
+        <file>icons/common/spin-down-hover.svg</file>
+        <file>icons/common/spin-up-dark.svg</file>
+        <file>icons/common/spin-down-dark.svg</file>
+        <file>icons/common/spin-up-amber.svg</file>
+        <file>icons/common/spin-down-amber.svg</file>
+        <file>icons/file/edit-paste.svg</file>
+        <file>icons/layers/BitmapLayerDuplicate.svg</file>
+        <file>icons/layers/VectorLayerDown.svg</file>
+        <file>icons/layers/VectorLayerInvisible.svg</file>
+        <file>icons/layers/VectorLayerLock.svg</file>
+        <file>icons/layers/VectorLayerNew.svg</file>
+        <file>icons/layers/VectorLayerUnlock.svg</file>
+        <file>icons/layers/VectorLayerUp.svg</file>
+        <file>icons/layers/VectorLayerVisible.svg</file>
+        <file>icons/layers/VectorLayersMerge.svg</file>
+        <file>icons/bitmap/bitmap-center-model.svg</file>
+        <file>icons/bitmap/bitmap-fit-model.svg</file>
+        <file>icons/bitmap/bitmap-halftone.svg</file>
+        <file>icons/bitmap/bitmap-import.svg</file>
+        <file>icons/bitmap/bitmap-invert.svg</file>
+        <file>icons/bitmap/bitmap-paste.svg</file>
+        <file>icons/bitmap/bitmap-realign.svg</file>
+        <file>icons/bitmap/bitmap-rotate-ccw.svg</file>
+        <file>icons/bitmap/bitmap-rotate-cw.svg</file>
+        <file>icons/bitmap/bitmap-to-relief.svg</file>
+        <file>icons/relief/ReliefBlock.svg</file>
+        <file>icons/relief/ReliefEmboss.svg</file>
+        <file>icons/relief/ReliefExtrude.svg</file>
+        <file>icons/relief/ReliefLayerAdd.svg</file>
+        <file>icons/relief/ReliefLayerDuplicate.svg</file>
+        <file>icons/relief/ReliefLayerMergeHigh.svg</file>
+        <file>icons/relief/ReliefLayerMergeLow.svg</file>
+        <file>icons/relief/ReliefLayerMultiply.svg</file>
+        <file>icons/relief/ReliefLayerReplace.svg</file>
+        <file>icons/relief/ReliefLayerSubtract.svg</file>
+        <file>icons/relief/ReliefOffset.svg</file>
+        <file>icons/relief/ReliefPaste3D.svg</file>
+        <file>icons/relief/ReliefScaleZ.svg</file>
+        <file>icons/relief/ReliefSmooth.svg</file>
+        <file>icons/relief/ReliefSpinTurn.svg</file>
+        <file>icons/relief/ReliefTexture.svg</file>
+        <file>icons/relief/ReliefTwoRailSweep.svg</file>
+        <file>icons/relief/ReliefWeave.svg</file>
+        <file>icons/relief/ReliefZeroInside.svg</file>
+        <file>icons/relief/ReliefZeroOutside.svg</file>
+        <file>icons/relief/relief-library.svg</file>
+        <file>icons/relief/relief-save-library.svg</file>
+        <file>icons/relief/ShapeCone.svg</file>
+        <file>icons/relief/ShapeDome.svg</file>
+        <file>icons/relief/ShapeFlat.svg</file>
+        <file>icons/relief/ShapePyramid.svg</file>
+        <file>icons/relief/sculpt_carve.svg</file>
+        <file>icons/relief/sculpt_deposit.svg</file>
+        <file>icons/relief/sculpt_eraser.svg</file>
+        <file>icons/relief/sculpt_smooth.svg</file>
+        <file>icons/relief/sculpt_smudge.svg</file>
+        <file>icons/vectors/MaterialSetup.svg</file>
+        <file>icons/vectors/ToolpathsSave.svg</file>
+        <file>icons/vectors/ViewShadingParameters.svg</file>
+        <file>icons/vectors/align-bottom.svg</file>
+        <file>icons/vectors/align-center-both.svg</file>
+        <file>icons/vectors/align-center-h.svg</file>
+        <file>icons/vectors/align-center-stock.svg</file>
+        <file>icons/vectors/align-center-v.svg</file>
+        <file>icons/vectors/align-left.svg</file>
+        <file>icons/vectors/align-right.svg</file>
+        <file>icons/vectors/align-to-anchor.svg</file>
+        <file>icons/vectors/align-top.svg</file>
+        <file>icons/vectors/bitmap-to-vector.svg</file>
+        <file>icons/vectors/boolean-intersect.svg</file>
+        <file>icons/vectors/boolean-subtract.svg</file>
+        <file>icons/vectors/boolean-weld.svg</file>
+        <file>icons/vectors/close-line.svg</file>
+        <file>icons/vectors/close-move-end.svg</file>
+        <file>icons/vectors/close-smooth.svg</file>
+        <file>icons/vectors/copy-along-curve.svg</file>
+        <file>icons/vectors/copy-block-array.svg</file>
+        <file>icons/vectors/copy-rotate-array.svg</file>
+        <file>icons/vectors/create-arc.svg</file>
+        <file>icons/vectors/create-bezier.svg</file>
+        <file>icons/vectors/create-circle.svg</file>
+        <file>icons/vectors/create-ellipse.svg</file>
+        <file>icons/vectors/create-line.svg</file>
+        <file>icons/vectors/create-polygon.svg</file>
+        <file>icons/vectors/create-polyline.svg</file>
+        <file>icons/vectors/create-rect.svg</file>
+        <file>icons/vectors/create-star.svg</file>
+        <file>icons/vectors/create-text.svg</file>
+        <file>icons/vectors/createbridgesbutton.svg</file>
+        <file>icons/vectors/distortion-envelope.svg</file>
+        <file>icons/vectors/edit-redo.svg</file>
+        <file>icons/vectors/edit-undo.svg</file>
+        <file>icons/vectors/editbridgestool-button.svg</file>
+        <file>icons/vectors/join-coincident.svg</file>
+        <file>icons/vectors/join-line.svg</file>
+        <file>icons/vectors/join-move-ends.svg</file>
+        <file>icons/vectors/join-smooth.svg</file>
+        <file>icons/vectors/mirror-bottom.svg</file>
+        <file>icons/vectors/mirror-center-h.svg</file>
+        <file>icons/vectors/mirror-center-v.svg</file>
+        <file>icons/vectors/mirror-left.svg</file>
+        <file>icons/vectors/mirror-model-h.svg</file>
+        <file>icons/vectors/mirror-model-v.svg</file>
+        <file>icons/vectors/mirror-right.svg</file>
+        <file>icons/vectors/mirror-settings.svg</file>
+        <file>icons/vectors/mirror-top.svg</file>
+        <file>icons/vectors/nesting-vectors.svg</file>
+        <file>icons/vectors/node-corner.svg</file>
+        <file>icons/vectors/node-cut.svg</file>
+        <file>icons/vectors/node-delete.svg</file>
+        <file>icons/vectors/node-insert.svg</file>
+        <file>icons/vectors/node-smooth.svg</file>
+        <file>icons/vectors/node-span-arc.svg</file>
+        <file>icons/vectors/node-span-line.svg</file>
+        <file>icons/vectors/node-symmetric.svg</file>
+        <file>icons/vectors/node-toggle-close.svg</file>
+        <file>icons/vectors/tile-side-by-side.svg</file>
+        <file>icons/vectors/tool-measure.svg</file>
+        <file>icons/vectors/vector-clip.svg</file>
+        <file>icons/vectors/vector-doctor.svg</file>
+        <file>icons/vectors/vector-explode.svg</file>
+        <file>icons/vectors/vector-fillet.svg</file>
+        <file>icons/vectors/vector-fit-arcs.svg</file>
+        <file>icons/vectors/vector-library.svg</file>
+        <file>icons/vectors/vector-offset.svg</file>
+        <file>icons/vectors/vector-reverse.svg</file>
+        <file>icons/vectors/vector-save-library.svg</file>
+        <file>icons/vectors/vector-slice.svg</file>
+        <file>icons/vectors/vector-smooth.svg</file>
+        <file>icons/vectors/vector-transform.svg</file>
+        <file>icons/vectors/trim-pointer.svg</file>
+        <file>icons/vectors/vector-trim.svg</file>
+        <file>icons/ui/arrow-down.svg</file>
+        <file>icons/ui/arrow-left.svg</file>
+        <file>icons/ui/arrow-right.svg</file>
+        <file>icons/ui/arrow-up.svg</file>
+        <file>icons/ui/dock-lock.svg</file>
+        <file>icons/ui/dock-pin.svg</file>
+        <file>icons/ui/rotate-ccw.svg</file>
+        <file>icons/ui/rotate-cw.svg</file>
+        <file>icons/view/SnapToggle.svg</file>
+        <file>icons/view/View3DBack.svg</file>
+        <file>icons/view/View3DBottom.svg</file>
+        <file>icons/view/View3DFront.svg</file>
+        <file>icons/view/View3DIsometric.svg</file>
+        <file>icons/view/View3DLeft.svg</file>
+        <file>icons/view/View3DOrigin.svg</file>
+        <file>icons/view/View3DRight.svg</file>
+        <file>icons/view/View3DStockBlock.svg</file>
+        <file>icons/view/View3DTop.svg</file>
+        <file>icons/view/View3DVectors.svg</file>
+        <file>icons/view/View3DZeroPlane.svg</file>
+        <file>icons/view/ViewAxes.svg</file>
+        <file>icons/view/ViewGrid.svg</file>
+        <file>icons/view/ViewZoomFit.svg</file>
+        <file>icons/view/tool-node-edit.svg</file>
+        <file>icons/view/tool-select.svg</file>
+        <file>icons/view/view-2d.svg</file>
+        <file>icons/view/view-3d.svg</file>
+        <file>icons/view/view-origin.svg</file>
+        <file>icons/view/view-snap.svg</file>
+        <file>icons/view/zoom-1to1.svg</file>
+        <file>icons/view/zoom-fit.svg</file>
+        <file>icons/view/zoom-in.svg</file>
+        <file>icons/view/zoom-out.svg</file>
+        <file>icons/view/zoom-selection.svg</file>
+        <file>icons/common/view-theme-dark.svg</file>
+        <file>icons/common/view-theme-light.svg</file>
+        <file>icons/view/View3DHeightSpectrum.svg</file>
+        <file>icons/view/View2DReliefPreview.svg</file>
+    </qresource>
+    <qresource prefix="/branding">
+        <file alias="degmill_logo_dark_transp.png">branding/degmill_logo_dark_transp.png</file>
+        <file alias="degmill_logo_light_transp.png">branding/degmill_logo_light_transp.png</file>
+        <file alias="degmill_icon_16.png">branding/degmill_icon_16.png</file>
+        <file alias="degmill_icon_32.png">branding/degmill_icon_32.png</file>
+        <file alias="degmill_icon_48.png">branding/degmill_icon_48.png</file>
+        <file alias="degmill_icon_64.png">branding/degmill_icon_64.png</file>
+        <file alias="degmill_icon_128.png">branding/degmill_icon_128.png</file>
+        <file alias="degmill_icon_256.png">branding/degmill_icon_256.png</file>
+        <file alias="degmill_icon_512.png">branding/degmill_icon_512.png</file>
+        <file alias="degmill_icon_1024.png">branding/degmill_icon_1024.png</file>
+        <file alias="degmill_symbol_transp.png">branding/degmill_symbol_transp.png</file>
+    </qresource>
+    <qresource prefix="/library">
+        <file alias="vectors/Badges &amp; Shields/baroque-crest-shield.degvec">library/vectors/Badges &amp; Shields/baroque-crest-shield.degvec</file>
+        <file alias="vectors/Badges &amp; Shields/classic-heraldic-shield.degvec">library/vectors/Badges &amp; Shields/classic-heraldic-shield.degvec</file>
+        <file alias="vectors/Badges &amp; Shields/classic-seal-badge.degvec">library/vectors/Badges &amp; Shields/classic-seal-badge.degvec</file>
+        <file alias="vectors/Badges &amp; Shields/eight-point-star-seal.degvec">library/vectors/Badges &amp; Shields/eight-point-star-seal.degvec</file>
+        <file alias="vectors/Badges &amp; Shields/laurel-banner-shield.degvec">library/vectors/Badges &amp; Shields/laurel-banner-shield.degvec</file>
+        <file alias="vectors/Badges &amp; Shields/ornate-heraldic-shield.degvec">library/vectors/Badges &amp; Shields/ornate-heraldic-shield.degvec</file>
+        <file alias="vectors/Badges &amp; Shields/royal-acanthus-crest.degvec">library/vectors/Badges &amp; Shields/royal-acanthus-crest.degvec</file>
+        <file alias="vectors/Corners/acanthus-scroll-corner.degvec">library/vectors/Corners/acanthus-scroll-corner.degvec</file>
+        <file alias="vectors/Corners/art-deco-linear-corner.degvec">library/vectors/Corners/art-deco-linear-corner.degvec</file>
+        <file alias="vectors/Corners/baroque-acanthus-corner.degvec">library/vectors/Corners/baroque-acanthus-corner.degvec</file>
+        <file alias="vectors/Corners/baroque-scroll-corner.degvec">library/vectors/Corners/baroque-scroll-corner.degvec</file>
+        <file alias="vectors/Corners/slender-swirl-corner.degvec">library/vectors/Corners/slender-swirl-corner.degvec</file>
+        <file alias="vectors/Corners/victorian-framed-corner.degvec">library/vectors/Corners/victorian-framed-corner.degvec</file>
+        <file alias="vectors/Flourishes &amp; Rosettes/baroque-scroll-rosette.degvec">library/vectors/Flourishes &amp; Rosettes/baroque-scroll-rosette.degvec</file>
+        <file alias="vectors/Flourishes &amp; Rosettes/filigree-mandala-rosette.degvec">library/vectors/Flourishes &amp; Rosettes/filigree-mandala-rosette.degvec</file>
+        <file alias="vectors/Flourishes &amp; Rosettes/flowing-leaf-scroll.degvec">library/vectors/Flourishes &amp; Rosettes/flowing-leaf-scroll.degvec</file>
+        <file alias="vectors/Flourishes &amp; Rosettes/lotus-star-rosette.degvec">library/vectors/Flourishes &amp; Rosettes/lotus-star-rosette.degvec</file>
+        <file alias="vectors/Flourishes &amp; Rosettes/symmetric-baroque-flourish.degvec">library/vectors/Flourishes &amp; Rosettes/symmetric-baroque-flourish.degvec</file>
+        <file alias="vectors/Flourishes &amp; Rosettes/winged-crest-flourish.degvec">library/vectors/Flourishes &amp; Rosettes/winged-crest-flourish.degvec</file>
+        <file alias="vectors/Frames &amp; Borders/art-deco-geometric-frame.degvec">library/vectors/Frames &amp; Borders/art-deco-geometric-frame.degvec</file>
+        <file alias="vectors/Frames &amp; Borders/baroque-oval-frame.degvec">library/vectors/Frames &amp; Borders/baroque-oval-frame.degvec</file>
+        <file alias="vectors/Frames &amp; Borders/baroque-scroll-rectangle.degvec">library/vectors/Frames &amp; Borders/baroque-scroll-rectangle.degvec</file>
+        <file alias="vectors/Frames &amp; Borders/delicate-flourish-frame.degvec">library/vectors/Frames &amp; Borders/delicate-flourish-frame.degvec</file>
+        <file alias="vectors/Frames &amp; Borders/ornate-baroque-rectangle.degvec">library/vectors/Frames &amp; Borders/ornate-baroque-rectangle.degvec</file>
+        <file alias="vectors/Frames &amp; Borders/rococo-cartouche-frame.degvec">library/vectors/Frames &amp; Borders/rococo-cartouche-frame.degvec</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file>fonts/HersheySans1.svg</file>
+        <file>fonts/HersheySerifMed.svg</file>
+        <file>fonts/HersheyScript1.svg</file>
+    </qresource>
+    <qresource prefix="/translations">
+        <file alias="degmill_en_US.qm">translations/degmill_en_US.qm</file>
+        <file alias="degmill_pt_BR.qm">translations/degmill_pt_BR.qm</file>
+        <file alias="degmill_es_ES.qm">translations/degmill_es_ES.qm</file>
+    </qresource>
+</RCC>

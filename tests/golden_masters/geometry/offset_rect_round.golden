@@ -1,0 +1,9 @@
+closed=1 nodes=8
+n[0]: X=55.000 Y=25.000 type=0 span=1 bulge=0.414
+n[1]: X=50.000 Y=30.000 type=0 span=0 bulge=0.000
+n[2]: X=-50.000 Y=30.000 type=0 span=1 bulge=0.414
+n[3]: X=-55.000 Y=25.000 type=0 span=0 bulge=0.000
+n[4]: X=-55.000 Y=-25.000 type=0 span=1 bulge=0.414
+n[5]: X=-50.000 Y=-30.000 type=0 span=0 bulge=0.000
+n[6]: X=50.000 Y=-30.000 type=0 span=1 bulge=0.414
+n[7]: X=55.000 Y=-25.000 type=0 span=0 bulge=0.000

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-main { fill: #e4e4e7; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .fill-accent { fill: #d97724; }
+ .node-amber { fill: #d97724; stroke: none; }
+ .node-neutral { fill: #e4e4e7; stroke: none; }
+ .stroke-secondary { stroke: #a1a1aa; stroke-width: 0.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+ .stroke-dashed-secondary { stroke: #a1a1aa; stroke-width: 0.8; stroke-dasharray: 2.5, 2.5; fill: none; }
+ .stroke-dashed-accent { stroke: #d97724; stroke-width: 0.8; stroke-dasharray: 2.5, 2.5; fill: none; }
+ </style>
+
+ <!-- Two vertical extension lines at the ends -->
+ <line x1="5" y1="8" x2="5" y2="24" class="stroke-main"/>
+ <line x1="27" y1="8" x2="27" y2="24" class="stroke-main"/>
+ <!-- Horizontal dimension line -->
+ <line x1="5" y1="16" x2="27" y2="16" class="stroke-accent"/>
+ <!-- Opposing outward arrows touching extension lines -->
+ <polygon points="5,16 9.5,13.5 9.5,18.5" class="fill-accent"/>
+ <polygon points="27,16 22.5,13.5 22.5,18.5" class="fill-accent"/>
+ <!-- Center badge with measurement indicator -->
+ <rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="#27272a" class="stroke-secondary"/>
+ <text x="16" y="18" font-size="6" font-weight="800" text-anchor="middle" fill="#d97724">mm</text>
+ </svg>

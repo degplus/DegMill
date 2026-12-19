@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .fill-main { fill: #e4e4e7; }
+  .fill-accent { fill: #d97724; }
+ </style>
+ <rect x="12" y="3" width="8" height="9" rx="1" class="fill-main"/>
+ <rect x="8" y="13" width="16" height="3.2" rx="0.8" class="fill-accent"/>
+ <polygon points="8,16 24,16 16,28.5" class="fill-accent"/>
+ <line x1="16" y1="16" x2="16" y2="27" stroke="#18181b" stroke-opacity="0.38" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

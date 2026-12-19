@@ -1,0 +1,5 @@
+closed=1 nodes=4
+n[0]: X=30.000 Y=0.000 type=0 span=1 bulge=0.414
+n[1]: X=0.000 Y=30.000 type=0 span=1 bulge=0.414
+n[2]: X=-30.000 Y=0.000 type=0 span=1 bulge=0.414
+n[3]: X=0.000 Y=-30.000 type=0 span=1 bulge=0.414

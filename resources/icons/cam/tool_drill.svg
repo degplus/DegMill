@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .fill-main { fill: #e4e4e7; }
+  .fill-accent { fill: #d97724; }
+ </style>
+ <rect x="12.5" y="3" width="7" height="7" rx="0.8" class="fill-main"/>
+ <path d="M 12,11 L 20,11 L 20,24.5 L 16,29 L 12,24.5 Z" class="fill-accent"/>
+ <line x1="12.5" y1="13.5" x2="19.5" y2="16.5" stroke="#18181b" stroke-opacity="0.62" stroke-width="1.5" stroke-linecap="round"/>
+ <line x1="12.5" y1="18" x2="19.5" y2="21" stroke="#18181b" stroke-opacity="0.62" stroke-width="1.5" stroke-linecap="round"/>
+ <line x1="12.5" y1="22.5" x2="18.8" y2="25.2" stroke="#18181b" stroke-opacity="0.62" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

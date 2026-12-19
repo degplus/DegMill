@@ -1,0 +1,43 @@
+{
+    "degpost_version": 1,
+    "name": "LinuxCNC - Arcs (mm) (*.ngc)",
+    "fileExtension": ".ngc",
+    "description": "LinuxCNC standard ISO RS274/NGC G-Code (Arcs mm)",
+    "unit": "mm",
+    "supportsArcs": true,
+    "supportsToolChange": true,
+    "headerLines": [
+        "([PROGRAM_NAME])",
+        "(Material Size) (X=[MATERIAL_X], Y=[MATERIAL_Y], Z=[MATERIAL_Z])",
+        "(Tool Number:[T]) ([TOOL_NAME])",
+        "G17 G21 G49 G80 G90 G91.1",
+        "G0 Z[HOME_Z]",
+        "M03 S[S]"
+    ],
+    "rapidFormat": "G00 X[X] Y[Y] Z[Z]",
+    "feedFormat": "G01 X[X] Y[Y] Z[Z] F[F]",
+    "arcCWFormat": "G02 X[X] Y[Y] I[I] J[J] F[F]",
+    "arcCCWFormat": "G03 X[X] Y[Y] I[I] J[J] F[F]",
+    "toolChangeLines": [
+        "G00 Z[SAFE_Z]",
+        "M05",
+        "T[T] M06",
+        "G43 H[T]",
+        "M03 S[S]",
+        "G04 P1.0"
+    ],
+    "footerLines": [
+        "M05",
+        "M02"
+    ],
+    "useLineNumbers": false,
+    "lineNumberStart": 10,
+    "lineNumberIncrement": 10,
+    "coordDecimals": 3,
+    "feedDecimals": 0,
+    "enableMistCoolant": false,
+    "enableFloodCoolant": false,
+    "enableSpindleDwell": false,
+    "spindleDwellSeconds": 0.0,
+    "enableToolChangePause": false
+}

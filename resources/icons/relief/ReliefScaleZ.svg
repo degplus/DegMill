@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-main { fill: #e4e4e7; stroke: none; }
+  .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-accent { fill: #d97724; stroke: none; }
+  .stroke-dashed-secondary { stroke: #a1a1aa; fill: none; stroke-width: 0.85; stroke-dasharray: 2.2, 2.2; stroke-linecap: round; }
+ </style>
+ <line x1="4" y1="26" x2="22" y2="26" class="stroke-main"/>
+ <path d="M 4,26 C 7,17 19,17 22,26" class="stroke-dashed-secondary"/>
+ <path d="M 4,26 C 6,7 20,7 22,26 Z" class="fill-accent" fill-opacity="0.14"/>
+ <path d="M 4,26 C 6,7 20,7 22,26" class="stroke-accent"/>
+ <line x1="26.5" y1="8" x2="26.5" y2="25" class="stroke-accent"/>
+ <polyline points="24,11 26.5,7.5 29,11" class="stroke-accent"/>
+ <polyline points="24,22 26.5,25.5 29,22" class="stroke-accent"/>
+</svg>

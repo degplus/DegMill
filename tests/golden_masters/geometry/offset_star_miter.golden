@@ -1,0 +1,11 @@
+closed=1 nodes=10
+n[0]: X=14.024 Y=-19.302 type=0 span=0 bulge=0.000
+n[1]: X=50.425 Y=-16.384 type=0 span=0 bulge=0.000
+n[2]: X=22.691 Y=7.373 type=0 span=0 bulge=0.000
+n[3]: X=31.164 Y=42.894 type=0 span=0 bulge=0.000
+n[4]: X=0.000 Y=23.859 type=0 span=0 bulge=0.000
+n[5]: X=-31.164 Y=42.894 type=0 span=0 bulge=0.000
+n[6]: X=-22.691 Y=7.373 type=0 span=0 bulge=0.000
+n[7]: X=-50.425 Y=-16.384 type=0 span=0 bulge=0.000
+n[8]: X=-14.024 Y=-19.302 type=0 span=0 bulge=0.000
+n[9]: X=0.000 Y=-53.020 type=0 span=0 bulge=0.000

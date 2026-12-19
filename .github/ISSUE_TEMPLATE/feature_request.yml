@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest an improvement, post-processor preset, or workflow enhancement
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Need
+      description: Describe the CNC/CAD/CAM workflow challenge you are trying to solve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working in DegMill.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Machine controller, material, or examples if relevant.
+    validations:
+      required: false

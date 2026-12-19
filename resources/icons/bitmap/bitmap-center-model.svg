@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+ .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .stroke-secondary { stroke: #a1a1aa; fill: none; stroke-width: 0.8; stroke-dasharray: 2, 2; }
+ .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+ .node-amber { fill: #d97724; stroke: none; }
+ </style>
+ <rect x="5" y="5" width="22" height="22" rx="1.5" class="stroke-main"/>
+ <line x1="16" y1="6" x2="16" y2="26" class="stroke-secondary"/>
+ <line x1="6" y1="16" x2="26" y2="16" class="stroke-secondary"/>
+ <rect x="10.5" y="11" width="11" height="10" rx="1" class="stroke-accent"/>
+ <circle cx="16" cy="16" r="2" class="node-amber"/>
+</svg>

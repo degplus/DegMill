@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-main { fill: #e4e4e7; }
+  .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-accent { fill: #d97724; }
+  .fill-stock { fill: #27272a; }
+ </style>
+ <g class="cam-cutter">
+  <rect x="3" y="1" width="4" height="8" rx="0.5" class="fill-main"/>
+  <rect x="3" y="9" width="4" height="4" rx="0.5" class="fill-accent"/>
+ </g>
+ <rect x="6" y="22" width="22" height="5" rx="1" class="fill-stock stroke-main"/>
+ <rect x="9.5" y="17" width="15" height="5" rx="1" class="fill-stock stroke-main"/>
+ <rect x="13" y="12" width="8" height="5" rx="1" class="fill-stock stroke-main"/>
+ <line x1="4.5" y1="22" x2="29.5" y2="22" class="stroke-accent"/>
+ <line x1="8" y1="17" x2="26" y2="17" class="stroke-accent"/>
+ <line x1="11.5" y1="12" x2="22.5" y2="12" class="stroke-accent"/>
+</svg>

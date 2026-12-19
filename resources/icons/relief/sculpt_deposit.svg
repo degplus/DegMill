@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .fill-accent { fill: #d97724; stroke: none; }
+  </style>
+  <path d="M 4,24 L 8,24 C 11,14 21,14 24,24 L 28,24" class="stroke-main"/>
+  <line x1="16" y1="12" x2="16" y2="5" class="stroke-accent"/>
+  <polyline points="12.5,8.5 16,5 19.5,8.5" class="stroke-accent"/>
+  <circle cx="16" cy="21" r="2" class="fill-accent"/>
+</svg>

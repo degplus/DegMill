@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Cutter / Shank -->
+  <rect x="13.5" y="4" width="5" height="8" rx="0.8" fill="#e4e4e7"/>
+  <rect x="13.5" y="12" width="5" height="4" rx="0.5" fill="#d97724"/>
+  <!-- Stock baseline -->
+  <line x1="4" y1="26" x2="28" y2="26" stroke="#71717a" stroke-width="1.2"/>
+  <!-- Dashed G0 rapid air-traverse path in Mechanical Amber #d97724 -->
+  <line x1="5" y1="18" x2="23" y2="18" stroke="#d97724" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <polyline points="20,15 24,18 20,21" stroke="#d97724" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="23,15 27,18 23,21" stroke="#d97724" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

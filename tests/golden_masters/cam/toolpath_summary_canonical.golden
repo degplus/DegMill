@@ -1,0 +1,42 @@
+Model Name:
+xycentro-model100x100-canonical
+
+File Name:
+C:/Projects/canonical_model.art
+
+Model Dimensions:
+
+   Width: 100.00000 mm  Height: 100.00000 mm
+   X Min: -50.00000 mm  Y Min: -50.00000 mm
+   Z Min: -20.00000 mm  Z Max: 5.00000 mm
+
+Material Thickness = 20.0000 mm
+
+Z Zero = Top of material
+
+Machining Time:  00:00:09
+
+------------------------------------------------------
+
+Profile Canonical - End Mill 6 mm
+
+Tool:                   [1] 6.000 mm dia. Flat End Mill
+Feed Rate:              2000.000 mm/min
+Plunge Rate:            800.000 mm/min
+Safe Z:                 5.000 mm
+Spindle Speed:          18000 r.p.m
+Stepdown:               3.000 mm
+Stepover:               2.400 mm
+Tolerance:              0.010 mm
+Initial Position:       X:0.000 Y:0.000 Z:10.000
+Final Depth:            20.000 mm
+
+Feed Cut Length:        200.0 mm
+Plunge Length:          25.0 mm
+Rapid Move Length:      171.5 mm
+Machining Time:         00:00:09
+
+------------------------------------------------------
+
+Estimated machining time based on rapid rate of 10000.000 mm/min
+and a time scale multiplier of  1.00

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <defs>
+ <linearGradient id="bladeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+ <stop offset="0%" stop-color="#eceff1" />
+ <stop offset="100%" stop-color="#90a4ae" />
+ </linearGradient>
+ </defs>
+ <!-- Dashed cutting line -->
+ <line x1="2" y1="16" x2="30" y2="16" stroke="#00e5ff" stroke-width="1.4" stroke-dasharray="3,2"/>
+ <!-- Scissors Pivot -->
+ <g transform="translate(16, 16) rotate(-25)">
+ <!-- Bottom Handle -->
+ <circle cx="-7" cy="8" r="4.5" fill="none" stroke="#0277bd" stroke-width="2.2"/>
+ <!-- Top Handle -->
+ <circle cx="-7" cy="-8" r="4.5" fill="none" stroke="#0277bd" stroke-width="2.2"/>
+ <!-- Blade 1 -->
+ <path d="M -4 5 L 12 -4 L 14 -3 L 0 6 Z" fill="url(#bladeGrad)" stroke="#263238" stroke-width="0.6"/>
+ <!-- Blade 2 -->
+ <path d="M -4 -5 L 12 4 L 14 3 L 0 -6 Z" fill="url(#bladeGrad)" stroke="#263238" stroke-width="0.6"/>
+ <!-- Center Pivot Pin -->
+ <circle cx="1" cy="0" r="1.6" fill="#ffd54f" stroke="#263238" stroke-width="0.6"/>
+ </g>
+</svg>

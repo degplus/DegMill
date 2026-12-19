@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Perspective base relief plane -->
+  <polygon points="16,10 27,16 16,22 5,16" stroke="#71717a" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+  <!-- Dashed vertical projection lines -->
+  <line x1="10" y1="9" x2="10" y2="17.5" stroke="#d97724" stroke-width="1.0" stroke-dasharray="2,2"/>
+  <line x1="22" y1="9" x2="22" y2="17.5" stroke="#d97724" stroke-width="1.0" stroke-dasharray="2,2"/>
+  <!-- 3D curve over relief in amber -->
+  <path d="M 8,11 C 12,6 20,6 24,11" stroke="#d97724" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <circle cx="8" cy="11" r="2.2" fill="#d97724"/>
+  <circle cx="16" cy="7.5" r="1.8" fill="#e4e4e7"/>
+  <circle cx="24" cy="11" r="2.2" fill="#d97724"/>
+  <!-- Projected curve on base plane -->
+  <path d="M 10,17.5 C 13,15 19,15 22,17.5" stroke="#e4e4e7" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+</svg>

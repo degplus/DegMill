@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+ <style>
+  .stroke-main { stroke: #e4e4e7; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .stroke-accent { stroke: #d97724; fill: none; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .fill-accent { fill: #d97724; stroke: none; }
+  .node-amber { fill: #d97724; stroke: none; }
+  .stroke-dashed-secondary { stroke: #a1a1aa; fill: none; stroke-width: 0.85; stroke-dasharray: 2.2, 2.2; stroke-linecap: round; }
+ </style>
+ <path d="M 5,26 L 17,26 L 27,16" class="stroke-dashed-secondary"/>
+ <path d="M 15,15 C 15,6 27,6 27,15 Z" class="stroke-main"/>
+ <path d="M 5,25 C 5,16 17,16 17,25 Z" class="fill-accent" fill-opacity="0.16"/>
+ <path d="M 5,25 C 5,16 17,16 17,25 Z" class="stroke-accent"/>
+ <line x1="5" y1="25" x2="15" y2="15" class="stroke-main"/>
+ <line x1="17" y1="25" x2="27" y2="15" class="stroke-main"/>
+ <line x1="11" y1="18.2" x2="21" y2="8.2" class="stroke-accent"/>
+ <circle cx="5" cy="25" r="1.8" class="node-amber"/>
+</svg>

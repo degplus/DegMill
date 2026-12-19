@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DegMill — Free &amp; Open-Source 2.5D/3D CAD/CAM for CNC (GNU GPL v3+)</title>
+  <meta name="description" content="DegMill is a native C++20 / Qt 6 artistic 2.5D and 3D CAD/CAM application for CNC woodworking, carving, relief sculpting, toolpath generation, and Dexel solid simulation." />
+  <link rel="icon" type="image/png" href="./assets/img/degmill_symbol_transp.png" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" id="brand-home-link" href="./">
+        <img src="./assets/img/degmill_logo_light_transp.png" alt="DegMill" />
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#capabilities" data-i18n="navCapabilities">Capabilities</a>
+        <a href="#workflow" data-i18n="navWorkflow">Workflow</a>
+        <a id="nav-manual-link" href="./manual/?lang=en" data-i18n="navManual">User Manual</a>
+        <a href="#downloads" data-i18n="navDownloads">Downloads</a>
+        <a id="nav-support-link" href="./support.html?lang=en" class="nav-support" data-i18n="navSupport">Support</a>
+        <a href="https://github.com/degplus/DegMill" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="controls">
+        <div class="pill-group" role="group" aria-label="Language">
+          <button type="button" class="pill-btn active" data-lang-btn="en">EN</button>
+          <button type="button" class="pill-btn" data-lang-btn="pt">PT-BR</button>
+          <button type="button" class="pill-btn" data-lang-btn="es">ES</button>
+        </div>
+        <a class="btn primary sm" href="#downloads" data-i18n="navCta">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-container">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="eyebrow" data-i18n="heroEyebrow">v1.0.0 • GNU GPL v3+ Open Source</div>
+            <h1 data-i18n="heroTitle">Precision 2.5D &amp; 3D CAD/CAM. Built Open.</h1>
+            <p class="lead" data-i18n="heroLead">2D vectors, 3D relief sculpting, CAM toolpaths, and real-time Dexel simulation in native C++20.</p>
+          </div>
+          <div class="hero-actions">
+            <div class="cta-row">
+              <a class="btn primary" id="hero-primary-cta" href="#downloads" data-i18n="ctaPrimary">Download v1.0.0</a>
+              <a class="btn ghost-dark" id="cta-manual-link" href="./manual/?lang=en" data-i18n="ctaManual">User Manual</a>
+              <a class="btn ghost-dark" href="https://github.com/degplus/DegMill" target="_blank" rel="noopener" data-i18n="ctaSource">Source Code</a>
+            </div>
+            <div class="hero-meta" data-i18n="heroMeta">Linux • Windows • macOS • English, Português (BR), Español</div>
+          </div>
+        </div>
+
+        <div class="showcase-stage">
+          <div class="showcase-frame" id="showcase-frame">
+            <img id="showcase-img" src="./assets/screenshots/degmill-dark-workspace.png" alt="DegMill Dark Studio 2D Vector and 3D Relief Workspace" />
+          </div>
+          <div class="shot-dots" role="group" aria-label="Application screenshots">
+            <button type="button" class="shot-dot active" data-shot="dark" aria-label="Dark Studio Workspace" aria-pressed="true"></button>
+            <button type="button" class="shot-dot" data-shot="light" aria-label="Light Mode Workspace" aria-pressed="false"></button>
+            <button type="button" class="shot-dot" data-shot="sim" aria-label="3D Dexel Machining Simulation" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-strip" aria-label="Technical specifications">
+      <div class="container specs-grid">
+        <div class="spec-item">
+          <span class="spec-label" data-i18n="spec1Label">Architecture</span>
+          <span class="spec-value" data-i18n="spec1Val">Native C++20 &amp; Qt 6</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label" data-i18n="spec2Label">Geometry &amp; 3D</span>
+          <span class="spec-value" data-i18n="spec2Val">Clipper2 &amp; OpenCASCADE</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label" data-i18n="spec3Label">Simulation</span>
+          <span class="spec-value" data-i18n="spec3Val">Real-Time 3D Dexel Stock</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label" data-i18n="spec4Label">Controllers</span>
+          <span class="spec-value" data-i18n="spec4Val">12 .degpost Presets</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label" data-i18n="spec5Label">License</span>
+          <span class="spec-value">GNU GPL-3.0-or-later</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="capKicker">Core Engineering</span>
+          <h2 class="section-title" data-i18n="capTitle">Everything from vector drafting to verified G-code in one workspace</h2>
+          <p class="section-sub" data-i18n="capSub">Designed for CNC woodworkers, luthiers, signmakers, and makers who want full control over geometry, reliefs, and toolpaths.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01 / CAD</div>
+            <h3 data-i18n="p1Title">2D Vector CAD &amp; Node Precision</h3>
+            <p data-i18n="p1Body">Draft lines, polylines, arcs, polygons, stars, cubic Béziers, and text with TrueType system fonts or embedded single-line Hershey fonts. Clean geometry with Node Editing (N), Vector Doctor, Clipper2 offsets and booleans, Dog-Bone/T-Bone fillets, Trim, Nesting, and Envelope Distortion.</p>
+            <ul class="tag-list">
+              <li>DXF &amp; SVG I/O</li>
+              <li data-i18n="p1Tag2">Node Editing (N)</li>
+              <li>Clipper2 Booleans</li>
+              <li data-i18n="p1Tag4">Shape Nesting</li>
+              <li data-i18n="p1Tag5">Vector Library</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">02 / 3D RELIEF</div>
+            <h3 data-i18n="p2Title">Heightfield Modeling &amp; 3D Sculpting</h3>
+            <p data-i18n="p2Body">Model double-sided Front and Back relief stacks from vectors or grayscale images. Use Shape Editor (F12), Extrude, Two-Rail Sweep, Spin/Turn, Weave, Texture Generator, and interactive 3D Sculpt brushes, or import STL, OBJ, IGES, STEP meshes and read-only legacy .art / .rlf archives.</p>
+            <ul class="tag-list">
+              <li>Shape Editor (F12)</li>
+              <li>Two-Rail Sweep</li>
+              <li data-i18n="p2Tag3">5 Sculpt Brushes</li>
+              <li>Bitmap Tracer &amp; Halftone</li>
+              <li>STL / STEP / .art / .rlf</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">03 / CAM ENGINE</div>
+            <h3 data-i18n="p3Title">2.5D &amp; 3D CNC Toolpath Strategies</h3>
+            <p data-i18n="p3Body">Program 2D Profile cuts with smooth/helical ramps, lead-in/out, and 2D/3D bridges; 2D Pockets with Offset, Adaptive, or Raster clearing and island protection; V-Carve with corner lifting; Peck Drilling; 3D Relief Finishing; Z-Level Roughing; Feature Machining; and 2D Roundover.</p>
+            <ul class="tag-list">
+              <li>Profile + 2D/3D Tabs</li>
+              <li>Adaptive &amp; Raster Pocket</li>
+              <li>V-Carve Medial Axis</li>
+              <li>Z-Level Roughing</li>
+              <li data-i18n="p3Tag5">SQLite Tool Database</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">04 / VERIFY &amp; POST</div>
+            <h3 data-i18n="p4Title">Dexel Simulation &amp; Post-Processors</h3>
+            <p data-i18n="p4Body">Inspect cuts before touching your machine with fast or animated 3D Dexel simulation, waste-material removal, Relief-from-Simulation, Toolpath Sanity Checker, arc fitting, and customizable .degpost post-processors for GRBL, Mach3, LinuxCNC, Syntec, and Generic G-Code.</p>
+            <ul class="tag-list">
+              <li>Dexel 3D Stock</li>
+              <li>Toolpath Sanity Checker</li>
+              <li>G2 / G3 Arc Fitting</li>
+              <li>.degpost Presets</li>
+              <li data-i18n="p4Tag5">1:1 Tiled PDF Print</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted" id="interoperability">
+      <div class="container interop-grid">
+        <div class="interop-copy">
+          <span class="section-kicker" data-i18n="interopKicker">Interoperability &amp; Migration</span>
+          <h2 class="section-title" data-i18n="interopTitle">Bring your existing .art &amp; .rlf workshop library</h2>
+          <p class="section-sub" data-i18n="interopSub">Your designs belong to you. Open legacy .art projects and .rlf 3D reliefs in read-only mode, review components with the Import Assistant, and continue working natively in .deg.</p>
+
+          <ul class="interop-list">
+            <li>
+              <strong data-i18n="interopItem1Title">Selective .art Project Import (Read-Only)</strong>
+              <p data-i18n="interopItem1Body">Recovers sheet dimensions, 2D vector layers, 3D relief matrices, and supported toolpaths via the guided Import Assistant.</p>
+            </li>
+            <li>
+              <strong data-i18n="interopItem2Title">Standalone .rlf 3D Reliefs</strong>
+              <p data-i18n="interopItem2Body">Loads .rlf heightfields straight into DegMill's Front/Back relief stack for sculpting, combining, and 3D CAM.</p>
+            </li>
+            <li>
+              <strong data-i18n="interopItem3Title">Open Future in Native .deg</strong>
+              <p data-i18n="interopItem3Body">Inspect geometry, relief Z heights, and stock zero, then save into a portable .deg project free from legacy lock-in.</p>
+            </li>
+          </ul>
+
+          <div class="interop-actions">
+            <a id="interop-manual-link" class="btn" href="./manual/index.html?lang=en#p32-legacy-interop" data-i18n="interopBtn">Read Migration Guide in Manual</a>
+            <span class="interop-note" data-i18n="interopNote">Read-only interoperability — inspect imported data before saving to .deg.</span>
+          </div>
+        </div>
+
+        <div class="interop-media">
+          <figure class="interop-frame">
+            <img src="./assets/screenshots/degmill-legacy-import.jpg" alt="DegMill Legacy .art Import Assistant showing sheet dimensions, 2D vectors, 3D relief matrix, and toolpath selection" loading="lazy" decoding="async">
+            <figcaption class="interop-caption" data-i18n="interopCaption">Legacy .art Import Assistant — selectively import Sheet Dimensions, 2D Vectors, 3D Reliefs, and CNC Toolpaths.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="wfKicker">Shop-Floor Workflow</span>
+          <h2 class="section-title" data-i18n="wfTitle">From raw stock setup to simulated G-code in four clear steps</h2>
+          <p class="section-sub" data-i18n="wfSub">Every project lives inside a single self-contained .deg container with full Undo/Redo across 2D, 3D, and CAM.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="step-card">
+            <div class="step-badge">1</div>
+            <h3 data-i18n="w1Title">Setup Stock &amp; Origin</h3>
+            <p data-i18n="w1Body">Define stock dimensions, XY origin (Center or Bottom-Left), Z zero (Top or Machine Bed), units (mm/in), and grid resolution.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">2</div>
+            <h3 data-i18n="w2Title">Draft Vectors or 3D Relief</h3>
+            <p data-i18n="w2Body">Draw or import DXF/SVG vectors, trace bitmaps, build multi-layer 3D reliefs, import STL/STEP models, or migrate read-only legacy .art / .rlf workshop archives into native .deg.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">3</div>
+            <h3 data-i18n="w3Title">Assign Toolpaths</h3>
+            <p data-i18n="w3Body">Pick cutters from your persistent SQLite library and compute 2D, V-Carve, Drilling, or 3D roughing and finishing passes.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-badge">4</div>
+            <h3 data-i18n="w4Title">Simulate &amp; Export G-Code</h3>
+            <p data-i18n="w4Body">Verify Safe Z, bounds, and 3D stock removal in Dexel simulation, then export G-code for GRBL, Mach3, or LinuxCNC.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tinted" id="downloads">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="dlKicker">Releases</span>
+          <h2 class="section-title" data-i18n="dlTitle">Download DegMill v1.0.0</h2>
+          <p class="section-sub" data-i18n="dlSub">Portable, self-contained builds for Linux, Windows, and macOS published on GitHub Releases with SHA-256 checksums.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="dl-card" data-os="linux">
+            <div>
+              <div class="dl-card-head">
+                <h3 data-i18n="dlLinuxTitle">Linux (x86_64)</h3>
+                <span class="dl-pill" data-i18n="dlRecommended">Your OS</span>
+              </div>
+              <p data-i18n="dlLinuxDesc">Portable .tar.gz bundle, .deb package, and APT repository (Ubuntu/Debian/LinuxCNC) including Qt 6, OpenCASCADE, and .degpost post-processors.</p>
+            </div>
+            <a class="btn primary" href="https://github.com/degplus/DegMill/releases/latest" target="_blank" rel="noopener" data-i18n="dlBtn">Download on GitHub Releases</a>
+          </article>
+
+          <article class="dl-card" data-os="windows">
+            <div>
+              <div class="dl-card-head">
+                <h3 data-i18n="dlWinTitle">Windows (x64)</h3>
+                <span class="dl-pill" data-i18n="dlRecommended">Your OS</span>
+              </div>
+              <p data-i18n="dlWinDesc">Portable .zip archive with MSVC &amp; OpenMP runtimes, Qt 6, OpenCASCADE, and .degpost post-processors ready to run.</p>
+            </div>
+            <a class="btn primary" href="https://github.com/degplus/DegMill/releases/latest" target="_blank" rel="noopener" data-i18n="dlBtn">Download on GitHub Releases</a>
+          </article>
+
+          <article class="dl-card" data-os="macos">
+            <div>
+              <div class="dl-card-head">
+                <h3 data-i18n="dlMacTitle">macOS (Apple Silicon)</h3>
+                <div class="dl-pills">
+                  <span class="dl-pill-beta" data-i18n="dlExperimental">Experimental</span>
+                  <span class="dl-pill" data-i18n="dlRecommended">Your OS</span>
+                </div>
+              </div>
+              <p data-i18n="dlMacDesc">Portable unsigned .app bundle (Experimental / Community-Tested — built &amp; unit-tested in CI, awaiting physical Mac verification; feedback welcome on GitHub).</p>
+            </div>
+            <a class="btn primary" href="https://github.com/degplus/DegMill/releases/latest" target="_blank" rel="noopener" data-i18n="dlBtn">Download on GitHub Releases</a>
+          </article>
+        </div>
+
+        <details class="disclosure-box">
+          <summary data-i18n="verifySummary">Checksums (SHA256SUMS.txt) &amp; First-Run Notes for Windows / macOS</summary>
+          <div class="disclosure-body">
+            <p data-i18n="verifySha">Every release ships with a SHA256SUMS.txt file so you can verify archive integrity before running (for example on Windows PowerShell: Get-FileHash DegMill-1.0.0-windows-x64.zip -Algorithm SHA256, or sha256sum -c SHA256SUMS.txt on Linux/macOS).</p>
+            <p data-i18n="verifyWin">Windows SmartScreen: Because community GPL releases do not carry a paid commercial EV Code Signing certificate, Microsoft Defender SmartScreen may display an initial prompt. After checking the SHA-256 hash, choose More info → Run anyway.</p>
+            <p data-i18n="verifyMac">macOS Gatekeeper: On macOS, unsigned open-source .app bundles require opening via Right-Click → Open on first launch, or clearing the quarantine attribute in Terminal: xattr -dr com.apple.quarantine DegMill.app.</p>
+          </div>
+        </details>
+
+        <details class="disclosure-box">
+          <summary data-i18n="aptSummary">Ubuntu / Debian / LinuxCNC APT Repository (Automatic Updates)</summary>
+          <div class="disclosure-body">
+            <p data-i18n="aptIntro">Add the signed DegMill APT repository once to install and receive automatic updates via sudo apt update &amp;&amp; sudo apt upgrade:</p>
+            <pre class="code-snippet"><code>curl -fsSL https://degplus.github.io/DegMill/apt/degmill-archive-keyring.gpg | sudo tee /usr/share/keyrings/degmill-archive-keyring.gpg &gt;/dev/null
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/degmill-archive-keyring.gpg] https://degplus.github.io/DegMill/apt stable main" | sudo tee /etc/apt/sources.list.d/degmill.list &gt;/dev/null
+sudo apt update &amp;&amp; sudo apt install degmill</code></pre>
+            <p data-i18n="aptNote">Standalone .deb and portable .tar.gz packages are also published on GitHub Releases.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="comKicker">Open Source &amp; Safety</span>
+          <h2 class="section-title" data-i18n="comTitle">Documentation, Community &amp; CNC Responsibility</h2>
+          <p class="section-sub" data-i18n="comSub">Free software under GNU GPL v3.0 or later — study the code, customize post-processors, or contribute upstream.</p>
+        </div>
+
+        <div class="cards-2">
+          <article class="info-card">
+            <h3 data-i18n="comCard1Title">Manual, Source Code &amp; Discussions</h3>
+            <p data-i18n="comCard1Body">Explore the searchable parameter-by-parameter User Manual, inspect the C++20 source code, share custom .degpost presets, or report issues on GitHub.</p>
+            <div class="link-row">
+              <a class="btn primary sm" id="com-manual-link" href="./manual/?lang=en" data-i18n="comBtnManual">Open User Manual</a>
+              <a class="btn sm" href="https://github.com/degplus/DegMill" target="_blank" rel="noopener" data-i18n="comBtnRepo">GitHub Repository</a>
+              <a class="btn sm" href="https://github.com/degplus/DegMill/discussions" target="_blank" rel="noopener" data-i18n="comBtnDiscuss">Discussions</a>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <h3 data-i18n="comCard2Title">CNC Safety &amp; License Notice (AS IS)</h3>
+            <p data-i18n="comCard2Body">Distributed under GNU GPL v3.0 or later without warranty (Sections 15 &amp; 16). CNC machining involves high-speed cutters and moving axes — always verify toolpaths, feeds, RPM, Safe Z clearances, fixturing, and perform an air-cut dry run before cutting material.</p>
+            <div class="link-row">
+              <a class="btn sm" href="https://github.com/degplus/DegMill/blob/main/LICENSE" target="_blank" rel="noopener">GNU GPL v3</a>
+              <a class="btn sm" href="https://github.com/degplus/DegMill/blob/main/docs/packaging/CNC_SAFETY.txt" target="_blank" rel="noopener">CNC_SAFETY.txt</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footerLeft">Copyright (C) 2026 DegPlus • DegMill v1.0.0 • GNU GPL-3.0-or-later</span>
+      <div class="footer-links">
+        <a id="footer-manual-link" href="./manual/?lang=en" data-i18n="navManual">User Manual</a>
+        <a href="https://github.com/degplus/DegMill" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/degplus/DegMill/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" data-i18n="footerContrib">Contributing</a>
+        <a href="https://github.com/degplus/DegMill/blob/main/TRADEMARKS.md" target="_blank" rel="noopener" data-i18n="footerTrademarks">Trademarks</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/site.js"></script>
+</body>
+</html>
