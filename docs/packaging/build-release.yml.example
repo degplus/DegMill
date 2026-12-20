@@ -47,7 +47,7 @@ jobs:
             qt6-base-dev qt6-svg-dev qt6-l10n-tools \
             libocct-foundation-dev libocct-modeling-data-dev \
             libocct-modeling-algorithms-dev libocct-data-exchange-dev \
-            libfreetype-dev libsqlite3-dev libboost-dev libomp-dev
+            libtbb-dev libfreetype-dev libsqlite3-dev libboost-dev libomp-dev
 
       - name: Configure & Build
         run: |
@@ -180,7 +180,8 @@ jobs:
             $pathParts = @("$qtRoot\bin") + $pathParts
           }
           $env:PATH = (($pathParts + @($env:PATH)) -join ";")
-          ctest --test-dir build -R GeometryUnitTest --output-on-failure
+          .\build\test_geometry.exe -o -,txt -v1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Package Portable Bundle
         shell: pwsh

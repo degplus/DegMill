@@ -189,8 +189,8 @@ void computeSeparableEdtSqMm(
 
 #if defined(_OPENMP)
     #pragma omp parallel
-    {
 #endif
+    {
         std::vector<double> fRow(static_cast<size_t>(bboxW), kInf);
         std::vector<double> dRow(static_cast<size_t>(bboxW), kInf);
         std::vector<int> v(static_cast<size_t>(bboxW), 0);
@@ -208,14 +208,12 @@ void computeSeparableEdtSqMm(
                 pass1[rowBase + static_cast<size_t>(lx)] = dRow[static_cast<size_t>(lx)];
             }
         }
-#if defined(_OPENMP)
     }
-#endif
 
 #if defined(_OPENMP)
     #pragma omp parallel
-    {
 #endif
+    {
         std::vector<double> fCol(static_cast<size_t>(bboxH), kInf);
         std::vector<double> dCol(static_cast<size_t>(bboxH), kInf);
         std::vector<int> v(static_cast<size_t>(bboxH), 0);
@@ -233,9 +231,7 @@ void computeSeparableEdtSqMm(
                     dCol[static_cast<size_t>(ly)];
             }
         }
-#if defined(_OPENMP)
     }
-#endif
 }
 
 SpatialSegmentGrid buildSpatialSegmentGrid(
@@ -580,8 +576,8 @@ ShapeDistanceField ShapeEditor::precomputeDistanceField(
 
 #if defined(_OPENMP)
     #pragma omp parallel
-    {
 #endif
+    {
         std::vector<double> xCross;
         size_t localRawInside = 0;
 #if defined(_OPENMP)
@@ -630,9 +626,7 @@ ShapeDistanceField ShapeEditor::precomputeDistanceField(
         {
             rawInsideCount += localRawInside;
         }
-#if defined(_OPENMP)
     }
-#endif
 
     if (rawInsideCount == 0) {
         return field;
@@ -654,8 +648,8 @@ ShapeDistanceField ShapeEditor::precomputeDistanceField(
 
 #if defined(_OPENMP)
     #pragma omp parallel
-    {
 #endif
+    {
         std::vector<uint32_t> segStamp(allSegments.size(), 0);
         uint32_t stampCounter = 0;
         double localMaxDist = 0.0;
@@ -706,9 +700,7 @@ ShapeDistanceField ShapeEditor::precomputeDistanceField(
             sumInsideY += localSumY;
             insideCount += localInsideCount;
         }
-#if defined(_OPENMP)
     }
-#endif
 
     if (insideCount == 0) {
         field.bboxDist.clear();
@@ -774,8 +766,8 @@ bool ShapeEditor::evaluateFromDistanceField(
 
 #if defined(_OPENMP)
     #pragma omp parallel
-    {
 #endif
+    {
         float localPeakZ = -std::numeric_limits<float>::infinity();
 #if defined(_OPENMP)
         #pragma omp for schedule(static) nowait
@@ -843,9 +835,7 @@ bool ShapeEditor::evaluateFromDistanceField(
                 peakZ = localPeakZ;
             }
         }
-#if defined(_OPENMP)
     }
-#endif
 
     const float startH = static_cast<float>(params.startHeight);
     const float limitH = static_cast<float>(params.limitHeight);

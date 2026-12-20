@@ -9,7 +9,7 @@ sudo apt-get install build-essential cmake ninja-build \
   qt6-base-dev qt6-svg-dev qt6-l10n-tools \
   libocct-foundation-dev libocct-modeling-data-dev \
   libocct-modeling-algorithms-dev libocct-data-exchange-dev \
-  libfreetype-dev libsqlite3-dev libboost-dev libomp-dev patchelf
+  libtbb-dev libfreetype-dev libsqlite3-dev libboost-dev libomp-dev patchelf
 ```
 ### Build & Portable Bundle / `.deb`
 ```bash

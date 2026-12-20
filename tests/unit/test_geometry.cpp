@@ -24,6 +24,7 @@
 #include <sstream>
 #include <iomanip>
 #include <locale>
+#include <cstdio>
 
 #include "geometry/GeometryTypes.hpp"
 #include "geometry/BezierCurve.hpp"
@@ -1876,6 +1877,8 @@ void TestGeometry::testClipperOffsetRegressions() {
 }
 
 int main(int argc, char* argv[]) {
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
+    std::setvbuf(stderr, nullptr, _IONBF, 0);
     QTemporaryDir isolatedTestHome;
     if (isolatedTestHome.isValid()) {
         QDir(isolatedTestHome.path()).mkpath(QStringLiteral("config"));
