@@ -18329,7 +18329,7 @@ void TestGeometry::testStage0A_RecentProjectsPersistenceAfterSave() {
     auto* recentList = startView.findChild<QListWidget*>();
     QVERIFY(recentList != nullptr);
     QVERIFY(recentList->count() >= 2);
-    QCOMPARE(recentList->item(0)->data(Qt::UserRole).toString(), path1);
+    QCOMPARE(recentList->item(0)->data(Qt::UserRole).toString(), QFileInfo(path1).absoluteFilePath());
 
     core::ProjectDocument::removeRecentFile(path1);
     recents = core::ProjectDocument::recentFiles();
