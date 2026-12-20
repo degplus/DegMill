@@ -180,8 +180,17 @@ jobs:
             $pathParts = @("$qtRoot\bin") + $pathParts
           }
           $env:PATH = (($pathParts + @($env:PATH)) -join ";")
-          .\build\test_geometry.exe -o -,txt -v1
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & .\build\test_geometry.exe "-o" "build\test_report.txt,txt" "-v1"
+          $testCode = $LASTEXITCODE
+          if (Test-Path "build\test_report.txt") {
+            Get-Content "build\test_report.txt"
+          } else {
+            Write-Host "WARNING: build\test_report.txt was not created."
+          }
+          if ($testCode -ne 0) {
+            Write-Host ("test_geometry.exe exited with code 0x{0:X8} ({0})" -f $testCode)
+            exit $testCode
+          }
 
       - name: Package Portable Bundle
         shell: pwsh
