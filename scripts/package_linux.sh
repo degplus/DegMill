@@ -116,14 +116,16 @@ EOF
 if [[ "$PATCHELF_APPLIED" -eq 1 ]]; then
 cat > "$STAGE_DIR/DegMill.sh" <<'EOF'
 #!/usr/bin/env bash
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+HERE="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
 export QT_PLUGIN_PATH="$HERE/plugins"
 exec "$HERE/degmill" "$@"
 EOF
 else
 cat > "$STAGE_DIR/DegMill.sh" <<'EOF'
 #!/usr/bin/env bash
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+HERE="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
 export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export QT_PLUGIN_PATH="$HERE/plugins"
 exec "$HERE/degmill" "$@"
@@ -203,9 +205,13 @@ done
 SO_COUNT="$(find "$STAGE_DIR/lib" -maxdepth 1 -type f | wc -l)"
 echo "==> Bundled shared libraries count: $SO_COUNT"
 
-# Smoke check isolated bundle CLI (--help / --version without X display)
+# Smoke check isolated bundle CLI (--help / --version without X display, including symlink invocation)
 echo "==> Smoke checking bundled executable..."
 QT_QPA_PLATFORM=offscreen "$STAGE_DIR/DegMill.sh" --version
+TMP_SYM_DIR="$(mktemp -d)"
+ln -s "$STAGE_DIR/DegMill.sh" "$TMP_SYM_DIR/degmill"
+QT_QPA_PLATFORM=offscreen "$TMP_SYM_DIR/degmill" --version
+rm -rf "$TMP_SYM_DIR"
 
 if command -v tar >/dev/null 2>&1; then
     (cd "$DIST_ROOT" && tar -czf "${BUNDLE_NAME}.tar.gz" "$BUNDLE_NAME")
