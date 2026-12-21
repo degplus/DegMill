@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Bilingual/trilingual (`EN`, `PT-BR`, `ES`) static **Privacy Policy** (`docs/privacy.html`) and **Terms of Service** (`docs/terms.html`) pages linked from the website footer and staged in the GitHub Pages workflow.
 
 ### Changed
+- Added direct per-OS `v1.0.0` binary download links (`.deb`, `.tar.gz`, Windows `.zip`, macOS `.zip`, and `SHA256SUMS.txt`) in `README.md` and `docs/index.html` (`EN`, `PT-BR`, `ES`).
 - Separated **Website** and direct **Downloads (Releases)** links in `README.md` (with platform-specific release links and updated `Voluntary Support` wording).
 
 ## [1.0.0] - 2026-12-19

@@ -69,11 +69,16 @@
 
 ## Downloads & Verification
 
-Pre-built portable packages are published directly on **[GitHub Releases (`latest`)](https://github.com/degplus/DegMill/releases/latest)** with `SHA256SUMS.txt` for local integrity verification (see the [DegMill Website](https://degplus.github.io/DegMill/) for feature overview and the [Online User Manual](https://degplus.github.io/DegMill/manual/?lang=en)):
+Choose your operating system below to download **`DegMill v1.0.0`** directly (see the [DegMill Website](https://degplus.github.io/DegMill/) for feature overview and the [Online User Manual](https://degplus.github.io/DegMill/manual/?lang=en)):
 
-- **Linux (`x86_64`):** Portable `.tar.gz` bundle and standalone `.deb` package on [GitHub Releases](https://github.com/degplus/DegMill/releases/latest) (or install with automatic updates via the APT repository below).
-- **Windows (`x64`):** Portable `.zip` archive on [GitHub Releases](https://github.com/degplus/DegMill/releases/latest).
-- **macOS (`Apple Silicon` — Experimental / Community-Tested):** Unsigned `.app` bundle on [GitHub Releases](https://github.com/degplus/DegMill/releases/latest).
+| Operating System | Package / Format | Direct Download (`v1.0.0`) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Linux (`x86_64`)** | `.deb` (Ubuntu / Debian / LinuxCNC) | [degmill_1.0.0_amd64.deb](https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb) | Recommended for Debian/Ubuntu/LinuxCNC (or use the APT repo below for auto-updates) |
+| **Linux (`x86_64`)** | Portable `.tar.gz` | [DegMill-1.0.0-linux-x86_64.tar.gz](https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-linux-x86_64.tar.gz) | Self-contained archive, extract and run |
+| **Windows (`x64`)** | Portable `.zip` | [DegMill-1.0.0-windows-x64.zip](https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip) | Includes Qt 6, OpenCASCADE, MSVC & OpenMP runtimes |
+| **macOS (`Apple Silicon`)** | Unsigned `.app` (`.zip`) — *Experimental* | [DegMill-1.0.0-macos.zip](https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip) | Built & unit-tested in CI; community-tested |
+
+- **Integrity Checksums:** [SHA256SUMS.txt](https://github.com/degplus/DegMill/releases/download/v1.0.0/SHA256SUMS.txt) • **Release Notes & All Assets:** [GitHub Releases (`latest`)](https://github.com/degplus/DegMill/releases/latest)
 
 > **macOS (`Apple Silicon` — Experimental / Community-Tested):** Built and verified against automated CI unit tests (`GeometryUnitTest`), but not yet manually tested on physical Mac hardware. Community test reports and feedback on [GitHub Discussions](https://github.com/degplus/DegMill/discussions) or [Issues](https://github.com/degplus/DegMill/issues) are very welcome.
 

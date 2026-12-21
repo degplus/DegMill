@@ -713,6 +713,24 @@ a:hover {
   font-size: 0.92rem;
 }
 
+.dl-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dl-release-bar {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 /* Native accessible disclosure */
 .disclosure-box {
   margin-top: 24px;
