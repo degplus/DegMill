@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- Bilingual/trilingual (`EN`, `PT-BR`, `ES`) static **Privacy Policy** (`docs/privacy.html`) and **Terms of Service** (`docs/terms.html`) pages linked from the website footer and staged in the GitHub Pages workflow.
+
+### Changed
+- Separated **Website** and direct **Downloads (Releases)** links in `README.md` (with platform-specific release links and updated `Voluntary Support` wording).
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

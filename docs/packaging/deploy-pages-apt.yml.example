@@ -28,7 +28,7 @@ jobs:
         run: |
           rm -rf _site _debs
           mkdir -p _site _debs
-          cp -f docs/index.html docs/support.html _site/
+          cp -f docs/index.html docs/support.html docs/privacy.html docs/terms.html _site/
           cp -a docs/assets _site/
           cp -a docs/manual _site/
           touch _site/.nojekyll

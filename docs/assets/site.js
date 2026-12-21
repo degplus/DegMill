@@ -129,7 +129,36 @@ const SITE_I18N = {
     supCryptoCopyFailed: "Copy failed",
     supPageNote: "DegMill has no subscriptions, no nagware, and no paid tiers. All contributions are 100% voluntary.",
     supPreviewNote: "Link coming soon",
+    privPageTitle: "Privacy Policy — DegMill",
+    privKicker: "Privacy & Zero Telemetry",
+    privTitle: "Privacy Policy",
+    privSub: "DegMill is built local-first and offline by design. Below is a clear summary of how data is handled across the desktop software, this website, and optional third-party payment platforms.",
+    privS1Title: "1. DegMill Desktop Software (100% Offline)",
+    privS1Body: "The DegMill desktop application operates completely offline and contains no background telemetry, crash reporting servers, license check-ins, or usage tracking. Your CAD/CAM projects, vectors, reliefs, tool libraries, and G-code files stay strictly on your own computer. External links (User Manual, Website, Support, or GitHub Issues) only open in your system browser when you explicitly click them.",
+    privS2Title: "2. Website & Online User Manual (GitHub Pages)",
+    privS2Body: "This static website and online manual are hosted on GitHub Pages. They do not use advertising trackers, third-party analytics scripts, or tracking cookies. Your browser may store only your selected UI language preference (degmill_lang) locally in localStorage so the site remembers your language across visits. GitHub Pages infrastructure may process standard HTTP server access logs (such as IP address and user-agent) in accordance with GitHub's Privacy Statement.",
+    privS3Title: "3. Voluntary Support & Payment Processing (Stripe / Ko-fi)",
+    privS3Body: "If you choose to send a voluntary one-time tip through third-party platforms linked on the Support page (such as Stripe Payment Links or Ko-fi), payment information (for example name, email for receipt delivery, billing method, or Pix details) is collected and processed directly by those payment processors under their own privacy and security policies. DegMill never sees or stores full credit card numbers or banking credentials. Minimal transaction metadata provided by the payment processor (such as payer display name, email, amount, and receipt ID) is used solely to issue receipts, prevent fraud, comply with tax/accounting obligations, or handle charge inquiries/refunds, and is never sold or shared for marketing.",
+    privS4Title: "4. Security, Data Retention & Contact",
+    privS4Body: "Payment processing relies on PCI-DSS compliant third-party infrastructure (Stripe / Ko-fi) with encrypted TLS transport. For questions about software privacy, transaction receipts, or refund/data requests, contact the project maintainer via the support email shown on your payment receipt or open an inquiry on the official GitHub repository.",
+    privUpdated: "Last updated: December 2026 • DegPlus / DegMill Project",
+    termsPageTitle: "Terms of Service — DegMill",
+    termsKicker: "Licensing & Terms",
+    termsTitle: "Terms of Service",
+    termsSub: "Terms governing the use of the DegMill open-source software, online documentation, and optional voluntary tips.",
+    termsS1Title: "1. Open-Source License (GNU GPL v3+)",
+    termsS1Body: "DegMill source code and pre-built binaries are distributed free of charge under the GNU General Public License v3.0 or later (GPL-3.0-or-later). You are free to use, study, modify, and redistribute the software in accordance with the terms of the GPL v3 license. The online manual and website materials are provided for informational and educational use.",
+    termsS2Title: "2. Disclaimer of Warranty & CNC Safety Responsibility",
+    termsS2Body: "In accordance with Sections 15 and 16 of the GNU General Public License v3, DegMill is provided \"AS IS\" without warranty of any kind, express or implied, including merchantability or fitness for a particular purpose. CNC machining involves high-speed rotating cutters and moving axes. You are solely responsible for verifying every toolpath, feed rate, plunge rate, spindle RPM, Safe Z height, workholding fixture, and G-code program before running physical machinery, and for performing dry-run / air-cut checks.",
+    termsS3Title: "3. Voluntary Tips & Refunds",
+    termsS3Body: "Any payment made through the links on the Support page (such as Ko-fi, Stripe Payment Links, or EVM transfers) is a strictly voluntary one-time tip to appreciate and support ongoing maintenance of free software and public technical documentation. Tips are not software license purchases, subscriptions, commercial support contracts, or tax-deductible charitable donations, and grant no exclusive features or service-level guarantees. If an accidental or duplicate payment occurs via Stripe or Ko-fi, please contact the maintainer using the support email shown on your receipt within 7 days to request a review and refund.",
+    termsS4Title: "4. Trademarks & Contact",
+    termsS4Body: "Use of the DegMill name and branding is governed by TRADEMARKS.md. Support inquiries, bug reports, and technical questions may be submitted via GitHub Issues or the support contact listed on your payment receipt.",
+    termsUpdated: "Last updated: December 2026 • DegPlus / DegMill Project",
+    legalBtnIssues: "GitHub Issues (Support)",
     footerLeft: "Copyright (C) 2026 DegPlus • DegMill v1.0.0 • GNU GPL-3.0-or-later",
+    footerPrivacy: "Privacy",
+    footerTerms: "Terms",
     footerContrib: "Contributing",
     footerTrademarks: "Trademarks"
   },
@@ -252,7 +281,36 @@ const SITE_I18N = {
     supCryptoCopyFailed: "Falha ao copiar",
     supPageNote: "O DegMill não possui assinaturas, popups insistentes nem planos pagos. Todo apoio é 100% voluntário.",
     supPreviewNote: "Link em breve",
+    privPageTitle: "Política de Privacidade — DegMill",
+    privKicker: "Privacidade e Zero Telemetria",
+    privTitle: "Política de Privacidade",
+    privSub: "O DegMill funciona de forma local e offline por padrão. Abaixo está o resumo claro de como dados são tratados no aplicativo desktop, neste site e nas plataformas opcionais de pagamento.",
+    privS1Title: "1. Software Desktop DegMill (100% Offline)",
+    privS1Body: "O aplicativo desktop DegMill opera totalmente offline e não possui telemetria em segundo plano, envio automático de falhas, verificação online de licença ou rastreamento de uso. Seus projetos CAD/CAM, vetores, relevos, banco de fresas e arquivos G-code permanecem exclusivamente no seu computador. Links externos (Manual, Site, Apoio ou GitHub Issues) só são abertos no navegador mediante clique explícito.",
+    privS2Title: "2. Site e Manual Online (GitHub Pages)",
+    privS2Body: "Este site estático e o manual online são hospedados no GitHub Pages. Eles não utilizam rastreadores publicitários, scripts de analytics de terceiros nem cookies de rastreamento. Seu navegador pode guardar apenas a preferência local de idioma (degmill_lang) no localStorage para lembrar sua escolha. A infraestrutura do GitHub Pages pode registrar logs padrão de acesso HTTP (como endereço IP e user-agent) conforme a Política de Privacidade do GitHub.",
+    privS3Title: "3. Apoio Voluntário e Pagamentos (Stripe / Ko-fi)",
+    privS3Body: "Caso você opte por enviar uma gorjeta voluntária pontual pelas plataformas listadas na página de Apoio (como Stripe Payment Links ou Ko-fi), os dados do pagamento (como nome, e-mail para entrega de recibo, forma de pagamento ou dados do Pix) são coletados e processados diretamente por esses provedores sob suas próprias políticas de privacidade e segurança. O DegMill nunca recebe nem armazena números completos de cartão ou credenciais bancárias. Dados mínimos da transação fornecidos pelo processador (como nome de exibição, e-mail, valor e identificador do recibo) são usados exclusivamente para emissão de comprovantes, prevenção a fraudes, obrigações fiscais/contábeis ou atendimento a dúvidas e reembolsos, nunca sendo vendidos ou compartilhados para marketing.",
+    privS4Title: "4. Segurança, Retenção e Contato",
+    privS4Body: "O processamento financeiro utiliza infraestrutura compatível com PCI-DSS (Stripe / Ko-fi) com criptografia TLS. Para dúvidas sobre privacidade, recibos ou solicitações de estorno/dados, entre em contato pelo e-mail de suporte exibido no comprovante do pagamento ou abra uma solicitação no repositório oficial no GitHub.",
+    privUpdated: "Última atualização: Dezembro de 2026 • Projeto DegPlus / DegMill",
+    termsPageTitle: "Termos de Uso — DegMill",
+    termsKicker: "Licença e Termos",
+    termsTitle: "Termos de Uso",
+    termsSub: "Termos aplicáveis ao uso do software livre DegMill, sua documentação online e eventuais apoios voluntários.",
+    termsS1Title: "1. Licença Open Source (GNU GPL v3+)",
+    termsS1Body: "O código-fonte e os pacotes compilados do DegMill são distribuídos gratuitamente sob a licença GNU General Public License v3.0 ou posterior (GPL-3.0-or-later). Você é livre para usar, estudar, modificar e redistribuir o software conforme os termos da GPL v3. O manual online e o conteúdo deste site são disponibilizados para consulta informativa e educacional.",
+    termsS2Title: "2. Isenção de Garantia e Responsabilidade CNC (AS IS)",
+    termsS2Body: "Nos termos das Seções 15 e 16 da GNU General Public License v3, o DegMill é fornecido \"NO ESTADO EM QUE SE ENCONTRA\" (AS IS), sem garantias de qualquer tipo, expressas ou implícitas. A usinagem CNC envolve fresas em alta rotação e eixos móveis. Você é o único responsável por conferir todos os percursos, avanços, mergulhos, RPM, Safe Z, fixação da peça e o G-code antes de executar na máquina física, realizando simulações e testes a seco (air-cut).",
+    termsS3Title: "3. Gorjetas Voluntárias e Reembolsos",
+    termsS3Body: "Qualquer pagamento realizado pelos links da página de Apoio (como Ko-fi, Stripe Payment Links ou transferências EVM) constitui uma gorjeta voluntária pontual de apreço pelo desenvolvimento contínuo do software gratuito e de sua documentação pública. Esses apoios não são venda de licença, assinatura, contrato de suporte comercial nem doação dedutível de entidade filantrópica, e não conferem recursos exclusivos ou SLA. Em caso de cobrança duplicada ou engano via Stripe ou Ko-fi, entre em contato pelo e-mail de suporte exibido no recibo em até 7 dias para análise e estorno.",
+    termsS4Title: "4. Marcas e Contato",
+    termsS4Body: "O uso do nome e da marca DegMill segue TRADEMARKS.md. Dúvidas técnicas, relatos de bugs e pedidos de suporte podem ser enviados pelo GitHub Issues ou pelo contato de suporte exibido no recibo do pagamento.",
+    termsUpdated: "Última atualização: Dezembro de 2026 • Projeto DegPlus / DegMill",
+    legalBtnIssues: "GitHub Issues (Suporte)",
     footerLeft: "Copyright (C) 2026 DegPlus • DegMill v1.0.0 • GNU GPL-3.0-or-later",
+    footerPrivacy: "Privacidade",
+    footerTerms: "Termos",
     footerContrib: "Contribuir",
     footerTrademarks: "Marcas e Forks"
   },
@@ -375,7 +433,36 @@ const SITE_I18N = {
     supCryptoCopyFailed: "Error al copiar",
     supPageNote: "DegMill no tiene suscripciones, avisos intrusivos ni funciones de pago. Todo apoyo es 100% voluntario.",
     supPreviewNote: "Enlace próximamente",
+    privPageTitle: "Política de Privacidad — DegMill",
+    privKicker: "Privacidad y Cero Telemetría",
+    privTitle: "Política de Privacidad",
+    privSub: "DegMill funciona de forma local y sin conexión por diseño. A continuación se resume cómo se gestionan los datos en la aplicación de escritorio, este sitio web y las plataformas opcionales de pago.",
+    privS1Title: "1. Software de Escritorio DegMill (100% Offline)",
+    privS1Body: "La aplicación de escritorio DegMill funciona completamente sin conexión y no incluye telemetría en segundo plano, servidores de fallos, activación en línea ni seguimiento de uso. Tus proyectos CAD/CAM, vectores, relieves, base de fresas y archivos G-code permanecen únicamente en tu equipo. Los enlaces externos (Manual, Sitio Web, Apoyo o GitHub Issues) solo se abren cuando haces clic explícitamente.",
+    privS2Title: "2. Sitio Web y Manual en Línea (GitHub Pages)",
+    privS2Body: "Este sitio estático y el manual en línea están alojados en GitHub Pages. No utilizan rastreadores publicitarios, analíticas de terceros ni cookies de seguimiento. Tu navegador puede guardar únicamente tu preferencia de idioma (degmill_lang) de forma local en localStorage. La infraestructura de GitHub Pages puede registrar metadatos HTTP estándar conforme a la Política de Privacidad de GitHub.",
+    privS3Title: "3. Apoyo Voluntario y Procesamiento de Pagos (Stripe / Ko-fi)",
+    privS3Body: "Si decides enviar una propina voluntaria puntual mediante las plataformas enlazadas en la página de Apoyo (como Stripe Payment Links o Ko-fi), los datos de pago (como nombre, correo para envío del recibo, método de pago o datos de Pix) son recopilados y procesados directamente por dichos proveedores bajo sus propias políticas de privacidad y seguridad. DegMill nunca ve ni almacena números completos de tarjeta ni credenciales bancarias. Los metadatos mínimos proporcionados por el procesador (nombre visible, correo, importe e identificador de recibo) se usan únicamente para emitir comprobantes, prevenir fraudes, cumplir obligaciones fiscales/contables o atender consultas y reembolsos, sin venderse ni compartirse para marketing.",
+    privS4Title: "4. Seguridad, Conservación y Contacto",
+    privS4Body: "El procesamiento de pagos utiliza infraestructura compatible con PCI-DSS (Stripe / Ko-fi) bajo cifrado TLS. Para consultas sobre privacidad, recibos o solicitudes de reembolso/datos, contacta al responsable mediante el correo de soporte mostrado en tu comprobante de pago o abre una consulta en el repositorio oficial en GitHub.",
+    privUpdated: "Última actualización: Diciembre de 2026 • Proyecto DegPlus / DegMill",
+    termsPageTitle: "Términos de Servicio — DegMill",
+    termsKicker: "Licencia y Términos",
+    termsTitle: "Términos de Servicio",
+    termsSub: "Términos aplicables al uso del software libre DegMill, su documentación en línea y las propinas voluntarias opcionales.",
+    termsS1Title: "1. Licencia Open Source (GNU GPL v3+)",
+    termsS1Body: "El código fuente y los binarios compilados de DegMill se distribuyen gratuitamente bajo la licencia GNU General Public License v3.0 o posterior (GPL-3.0-or-later). Eres libre de usar, estudiar, modificar y redistribuir el software conforme a la licencia GPL v3. El manual en línea y el contenido del sitio se ofrecen con fines informativos y educativos.",
+    termsS2Title: "2. Exención de Garantía y Responsabilidad CNC (AS IS)",
+    termsS2Body: "De acuerdo con las Secciones 15 y 16 de la GNU General Public License v3, DegMill se proporciona \"TAL CUAL\" (AS IS), sin garantías de ningún tipo. El mecanizado CNC implica fresas giratorias de alta velocidad y ejes en movimiento. Eres el único responsable de verificar todas las trayectorias, avances, RPM, Safe Z, sujeción y programas G-code antes de ejecutar en maquinaria física, realizando pruebas en vacío.",
+    termsS3Title: "3. Propinas Voluntarias y Reembolsos",
+    termsS3Body: "Cualquier pago realizado mediante los enlaces de la página de Apoyo (Ko-fi, Stripe Payment Links o transferencias EVM) es una propina voluntaria puntual en agradecimiento por el mantenimiento continuo del software gratuito y su documentación técnica. No constituye compra de licencia, suscripción, contrato de soporte comercial ni donación deducible de entidad benéfica, y no otorga funciones exclusivas ni SLA. En caso de cobro duplicado o accidental vía Stripe o Ko-fi, escribe al correo de soporte que figura en tu recibo dentro de los 7 días siguientes para solicitar revisión y reembolso.",
+    termsS4Title: "4. Marcas y Contacto",
+    termsS4Body: "El uso del nombre y la marca DegMill se rige por TRADEMARKS.md. Las consultas técnicas, reportes de fallos y dudas de soporte pueden enviarse mediante GitHub Issues o el contacto de soporte indicado en el recibo del pago.",
+    termsUpdated: "Última actualización: Diciembre de 2026 • Proyecto DegPlus / DegMill",
+    legalBtnIssues: "GitHub Issues (Soporte)",
     footerLeft: "Copyright (C) 2026 DegPlus • DegMill v1.0.0 • GNU GPL-3.0-or-later",
+    footerPrivacy: "Privacidad",
+    footerTerms: "Términos",
     footerContrib: "Contribuir",
     footerTrademarks: "Marcas y Forks"
   }
@@ -514,12 +601,29 @@ function applyLanguage(lang) {
   if (navSupportLink) navSupportLink.href = `./support.html?lang=${code}`;
   const supportBackLink = document.getElementById("support-back-link");
   if (supportBackLink) supportBackLink.href = `./?lang=${code}`;
+  const privacyBackLink = document.getElementById("privacy-back-link");
+  if (privacyBackLink) privacyBackLink.href = `./?lang=${code}`;
+  const termsBackLink = document.getElementById("terms-back-link");
+  if (termsBackLink) termsBackLink.href = `./?lang=${code}`;
+  const footerPrivacyLink = document.getElementById("footer-privacy-link");
+  if (footerPrivacyLink) footerPrivacyLink.href = `./privacy.html?lang=${code}`;
+  const footerTermsLink = document.getElementById("footer-terms-link");
+  if (footerTermsLink) footerTermsLink.href = `./terms.html?lang=${code}`;
+  const privTermsLink = document.getElementById("priv-terms-link");
+  if (privTermsLink) privTermsLink.href = `./terms.html?lang=${code}`;
+  const termsPrivacyLink = document.getElementById("terms-privacy-link");
+  if (termsPrivacyLink) termsPrivacyLink.href = `./privacy.html?lang=${code}`;
   document.querySelectorAll("[data-home-hash]").forEach((el) => {
     const hash = el.getAttribute("data-home-hash") || "";
     el.href = `./?lang=${code}${hash}`;
   });
-  if (document.body && document.body.dataset.page === "support" && dict.supPageTitle) {
+  const activePage = document.body ? document.body.dataset.page : "";
+  if (activePage === "support" && dict.supPageTitle) {
     document.title = dict.supPageTitle;
+  } else if (activePage === "privacy" && dict.privPageTitle) {
+    document.title = dict.privPageTitle;
+  } else if (activePage === "terms" && dict.termsPageTitle) {
+    document.title = dict.termsPageTitle;
   }
   const brandLink = document.getElementById("brand-home-link");
   if (brandLink) brandLink.href = `./?lang=${code}`;

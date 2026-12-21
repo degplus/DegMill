@@ -840,15 +840,26 @@ a:hover {
   gap: 10px;
 }
 
-/* Support Page & Voluntary Contributions */
-body[data-page="support"] {
+/* Support, Privacy & Terms Pages */
+body[data-page="support"],
+body[data-page="privacy"],
+body[data-page="terms"] {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-body[data-page="support"] main {
+body[data-page="support"] main,
+body[data-page="privacy"] main,
+body[data-page="terms"] main {
   flex: 1;
+}
+
+.legal-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 880px;
 }
 
 .support-page-section {

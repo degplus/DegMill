@@ -11,11 +11,12 @@
   </p>
 
   <p>
-    <a href="https://degplus.github.io/DegMill/">Website &amp; Downloads</a> •
+    <a href="https://degplus.github.io/DegMill/">Website</a> •
+    <a href="https://github.com/degplus/DegMill/releases/latest">Downloads (Releases)</a> •
     <a href="https://degplus.github.io/DegMill/manual/?lang=en">User Manual (EN)</a> •
     <a href="https://degplus.github.io/DegMill/manual/?lang=pt">Manual (PT-BR)</a> •
     <a href="https://degplus.github.io/DegMill/manual/?lang=es">Manual (ES)</a> •
-    <a href="https://degplus.github.io/DegMill/support.html">Support / Donate</a>
+    <a href="https://degplus.github.io/DegMill/support.html">Voluntary Support</a>
   </p>
 </div>
 
@@ -68,7 +69,11 @@
 
 ## Downloads & Verification
 
-Pre-built portable packages for **Linux (`x86_64` `.tar.gz` & `.deb`)**, **Windows (`x64` `.zip`)**, and **macOS (`Apple Silicon` — Experimental / Community-Tested)** are published on the [GitHub Releases](https://github.com/degplus/DegMill/releases) page and on the [DegMill Website](https://degplus.github.io/DegMill/). Every release includes `SHA256SUMS.txt` for local integrity verification.
+Pre-built portable packages are published directly on **[GitHub Releases (`latest`)](https://github.com/degplus/DegMill/releases/latest)** with `SHA256SUMS.txt` for local integrity verification (see the [DegMill Website](https://degplus.github.io/DegMill/) for feature overview and the [Online User Manual](https://degplus.github.io/DegMill/manual/?lang=en)):
+
+- **Linux (`x86_64`):** Portable `.tar.gz` bundle and standalone `.deb` package on [GitHub Releases](https://github.com/degplus/DegMill/releases/latest) (or install with automatic updates via the APT repository below).
+- **Windows (`x64`):** Portable `.zip` archive on [GitHub Releases](https://github.com/degplus/DegMill/releases/latest).
+- **macOS (`Apple Silicon` — Experimental / Community-Tested):** Unsigned `.app` bundle on [GitHub Releases](https://github.com/degplus/DegMill/releases/latest).
 
 > **macOS (`Apple Silicon` — Experimental / Community-Tested):** Built and verified against automated CI unit tests (`GeometryUnitTest`), but not yet manually tested on physical Mac hardware. Community test reports and feedback on [GitHub Discussions](https://github.com/degplus/DegMill/discussions) or [Issues](https://github.com/degplus/DegMill/issues) are very welcome.
 
@@ -121,7 +126,7 @@ QT_QPA_PLATFORM=offscreen ctest --test-dir build -R GeometryUnitTest --output-on
 
 ## Voluntary Support
 
-DegMill has **no paywalls, no nagware, and no paid tiers**. If DegMill helps your CNC work or hobby projects and you want to support ongoing maintenance, voluntary contributions are welcome via [degplus.github.io/DegMill/support.html](https://degplus.github.io/DegMill/support.html).
+DegMill has **no paywalls, no nagware, and no paid tiers**. If DegMill helps your CNC work or hobby projects and you want to support ongoing maintenance, voluntary tips and contributions are welcome via [degplus.github.io/DegMill/support.html](https://degplus.github.io/DegMill/support.html).
 
 ---
 

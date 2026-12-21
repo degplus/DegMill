@@ -28239,6 +28239,27 @@ void TestGeometry::testPhase10_3_ZeroGplAndPackagingMetadata() {
 
         QVERIFY(!readmeText.contains(deprecatedPixVendor, Qt::CaseInsensitive));
         QVERIFY(readmeText.contains(QStringLiteral("https://degplus.github.io/DegMill/support.html")));
+        QVERIFY(readmeText.contains(QStringLiteral("https://github.com/degplus/DegMill/releases/latest")));
+        QVERIFY(!readmeText.contains(QStringLiteral("Website &amp; Downloads")));
+        QVERIFY(!readmeText.contains(QStringLiteral("Support / Donate")));
+
+        QVERIFY(QFile::exists(QStringLiteral("docs/privacy.html")));
+        QVERIFY(QFile::exists(QStringLiteral("docs/terms.html")));
+        QVERIFY(idxText.contains(QStringLiteral("./privacy.html")));
+        QVERIFY(idxText.contains(QStringLiteral("./terms.html")));
+        QVERIFY(supText.contains(QStringLiteral("./privacy.html")));
+        QVERIFY(supText.contains(QStringLiteral("./terms.html")));
+
+        QFile privFile(QStringLiteral("docs/privacy.html"));
+        QFile termsFile(QStringLiteral("docs/terms.html"));
+        QVERIFY(privFile.open(QIODevice::ReadOnly | QIODevice::Text));
+        QVERIFY(termsFile.open(QIODevice::ReadOnly | QIODevice::Text));
+        const QString privText = QString::fromUtf8(privFile.readAll());
+        const QString termsText = QString::fromUtf8(termsFile.readAll());
+        QVERIFY(privText.contains(QStringLiteral("./assets/site.js")));
+        QVERIFY(termsText.contains(QStringLiteral("./assets/site.js")));
+        QVERIFY(siteJsText.contains(QStringLiteral("privTitle")));
+        QVERIFY(siteJsText.contains(QStringLiteral("termsTitle")));
 
         QFile fundingFile(QStringLiteral(".github/FUNDING.yml"));
         QVERIFY(fundingFile.open(QIODevice::ReadOnly | QIODevice::Text));
@@ -28253,6 +28274,8 @@ void TestGeometry::testPhase10_3_ZeroGplAndPackagingMetadata() {
         const QString pagesExText = QString::fromUtf8(pagesExFile.readAll());
         QCOMPARE(pagesWfText, pagesExText);
         QVERIFY(pagesWfText.contains(QStringLiteral("docs/support.html")));
+        QVERIFY(pagesWfText.contains(QStringLiteral("docs/privacy.html")));
+        QVERIFY(pagesWfText.contains(QStringLiteral("docs/terms.html")));
 
         for (const QString& docPath : {
                  QStringLiteral("docs/memory/SYSTEM_MEMORY.md"),
