@@ -21,9 +21,9 @@ const SITE_I18N = {
     heroTitle: "Precision 2.5D & 3D CAD/CAM. Built Open.",
     heroLead: "2D vectors, 3D relief sculpting, CAM toolpaths, and real-time Dexel simulation in native C++20.",
     ctaPrimary: "Download v1.0.0",
-    ctaDownloadLinux: "Download for Linux",
-    ctaDownloadWindows: "Download for Windows",
-    ctaDownloadMac: "Download for macOS",
+    ctaDownloadLinux: "Download for Linux (.deb)",
+    ctaDownloadWindows: "Download for Windows (x64)",
+    ctaDownloadMac: "Download for macOS (.zip)",
     ctaManual: "User Manual",
     ctaSource: "Source Code",
     heroMeta: "Linux • Windows • macOS • English, Português (BR), Español",
@@ -178,9 +178,9 @@ const SITE_I18N = {
     heroTitle: "CAD/CAM 2.5D e 3D de Precisão. Aberto para Todos.",
     heroLead: "Vetores 2D, modelagem e escultura de relevo 3D, percursos CAM e simulação sólida Dexel em C++20 nativo.",
     ctaPrimary: "Baixar v1.0.0",
-    ctaDownloadLinux: "Baixar para Linux",
-    ctaDownloadWindows: "Baixar para Windows",
-    ctaDownloadMac: "Baixar para macOS",
+    ctaDownloadLinux: "Baixar para Linux (.deb)",
+    ctaDownloadWindows: "Baixar para Windows (x64)",
+    ctaDownloadMac: "Baixar para macOS (.zip)",
     ctaManual: "Manual do Usuário",
     ctaSource: "Código-Fonte",
     heroMeta: "Linux • Windows • macOS • Inglês, Português (BR), Espanhol",
@@ -335,9 +335,9 @@ const SITE_I18N = {
     heroTitle: "CAD/CAM 2.5D y 3D de Precisión. Abierto para Todos.",
     heroLead: "Vectores 2D, escultura de relieve 3D, trayectorias CAM y simulación sólida Dexel en tiempo real en C++20.",
     ctaPrimary: "Descargar v1.0.0",
-    ctaDownloadLinux: "Descargar para Linux",
-    ctaDownloadWindows: "Descargar para Windows",
-    ctaDownloadMac: "Descargar para macOS",
+    ctaDownloadLinux: "Descargar para Linux (.deb)",
+    ctaDownloadWindows: "Descargar para Windows (x64)",
+    ctaDownloadMac: "Descargar para macOS (.zip)",
     ctaManual: "Manual de Usuario",
     ctaSource: "Código Fuente",
     heroMeta: "Linux • Windows • macOS • Inglés, Portugués (BR), Español",
@@ -596,10 +596,24 @@ function applyLanguage(lang) {
   const os = detectVisitorOs();
   const primaryCta = document.getElementById("hero-primary-cta");
   if (primaryCta) {
-    if (os === "linux") primaryCta.textContent = dict.ctaDownloadLinux;
-    else if (os === "windows") primaryCta.textContent = dict.ctaDownloadWindows;
-    else if (os === "macos") primaryCta.textContent = dict.ctaDownloadMac;
-    else primaryCta.textContent = dict.ctaPrimary;
+    const directUrls = {
+      linux: "https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb",
+      windows: "https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip",
+      macos: "https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip"
+    };
+    if (os === "linux") {
+      primaryCta.textContent = dict.ctaDownloadLinux;
+      primaryCta.href = directUrls.linux;
+    } else if (os === "windows") {
+      primaryCta.textContent = dict.ctaDownloadWindows;
+      primaryCta.href = directUrls.windows;
+    } else if (os === "macos") {
+      primaryCta.textContent = dict.ctaDownloadMac;
+      primaryCta.href = directUrls.macos;
+    } else {
+      primaryCta.textContent = dict.ctaPrimary;
+      primaryCta.href = "#downloads";
+    }
   }
 
   document.querySelectorAll("[data-lang-btn]").forEach((btn) => {

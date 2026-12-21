@@ -12,11 +12,19 @@
 
   <p>
     <a href="https://degplus.github.io/DegMill/">Website</a> •
-    <a href="https://github.com/degplus/DegMill/releases/latest">Downloads (Releases)</a> •
+    <a href="#downloads--verification">All Downloads</a> •
     <a href="https://degplus.github.io/DegMill/manual/?lang=en">User Manual (EN)</a> •
     <a href="https://degplus.github.io/DegMill/manual/?lang=pt">Manual (PT-BR)</a> •
     <a href="https://degplus.github.io/DegMill/manual/?lang=es">Manual (ES)</a> •
     <a href="https://degplus.github.io/DegMill/support.html">Voluntary Support</a>
+  </p>
+
+  <p>
+    <strong>Direct Download (v1.0.0):</strong>
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb">Linux (.deb)</a> •
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-linux-x86_64.tar.gz">Linux (.tar.gz)</a> •
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip">Windows (x64 .zip)</a> •
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip">macOS (arm64 .zip, Experimental)</a>
   </p>
 </div>
 
