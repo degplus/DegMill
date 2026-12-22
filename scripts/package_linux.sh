@@ -137,6 +137,9 @@ chmod +x "$STAGE_DIR/DegMill.sh"
 if [[ -f "$ROOT_DIR/resources/branding/degmill.png" ]]; then
     cp -f "$ROOT_DIR/resources/branding/degmill.png" "$STAGE_DIR/degmill.png"
 fi
+if [[ -f "$ROOT_DIR/docs/packaging/degmill.xml" ]]; then
+    cp -f "$ROOT_DIR/docs/packaging/degmill.xml" "$STAGE_DIR/degmill.xml"
+fi
 
 cat > "$STAGE_DIR/degmill.desktop" <<'EOF'
 [Desktop Entry]
@@ -148,6 +151,7 @@ Exec=degmill %F
 Icon=degmill
 Terminal=false
 Categories=Graphics;Engineering;3DGraphics;
+MimeType=application/x-degmill;
 StartupWMClass=degmill
 EOF
 
@@ -157,9 +161,14 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
 ICON_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps"
-mkdir -p "$APP_DIR" "$ICON_DIR"
+MIME_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/mime"
+mkdir -p "$APP_DIR" "$ICON_DIR" "$MIME_DIR/packages"
 if [[ -f "$HERE/degmill.png" ]]; then
     cp -f "$HERE/degmill.png" "$ICON_DIR/degmill.png"
+fi
+if [[ -f "$HERE/degmill.xml" ]]; then
+    cp -f "$HERE/degmill.xml" "$MIME_DIR/packages/degmill.xml"
+    command -v update-mime-database >/dev/null 2>&1 && update-mime-database "$MIME_DIR" || true
 fi
 cat > "$APP_DIR/degmill.desktop" <<DESKTOP
 [Desktop Entry]
@@ -172,6 +181,7 @@ Path=$HERE
 Icon=$ICON_DIR/degmill.png
 Terminal=false
 Categories=Graphics;Engineering;3DGraphics;
+MimeType=application/x-degmill;
 StartupWMClass=degmill
 DESKTOP
 chmod +x "$APP_DIR/degmill.desktop"

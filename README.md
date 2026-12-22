@@ -87,6 +87,7 @@ Choose your operating system below to download **`DegMill v1.0.0`** directly (se
 | **macOS (`Apple Silicon`)** | Unsigned `.app` (`.zip`) — *Experimental* | [DegMill-1.0.0-macos.zip](https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip) | Built & unit-tested in CI; community-tested |
 
 - **Integrity Checksums:** [SHA256SUMS.txt](https://github.com/degplus/DegMill/releases/download/v1.0.0/SHA256SUMS.txt) • **Release Notes & All Assets:** [GitHub Releases (`latest`)](https://github.com/degplus/DegMill/releases/latest)
+- **Next Release Packaging (`v1.0.1+`):** Guided Windows installer (`-setup.exe` with `.deg` file association) and universal Linux `.AppImage` are integrated into the release workflow and automatically promoted on the [DegMill Website](https://degplus.github.io/DegMill/#downloads) once published.
 
 > **macOS (`Apple Silicon` — Experimental / Community-Tested):** Built and verified against automated CI unit tests (`GeometryUnitTest`), but not yet manually tested on physical Mac hardware. Community test reports and feedback on [GitHub Discussions](https://github.com/degplus/DegMill/discussions) or [Issues](https://github.com/degplus/DegMill/issues) are very welcome.
 

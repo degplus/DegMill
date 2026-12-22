@@ -17,6 +17,7 @@ public:
     void onNewProject();
     void onOpenProject();
     void onOpenRecentProject(const QString& filePath);
+    void openFileFromShell(const QString& filePath, bool confirmUnsaved);
     void recordRecentProject(const QString& path);
     void updateRecentFilesMenu();
     void clearRecentFiles();

@@ -113,6 +113,7 @@ set(CORE_SOURCES
     src/core/AppSettings.cpp
     src/core/BrandInfo.hpp
     src/core/SupportLinks.hpp
+    src/core/StartupFileHelper.hpp
     src/core/ProjectDocument.hpp
     src/core/ProjectDocument.cpp
     src/core/DegPackage.hpp
@@ -483,6 +484,7 @@ elseif(APPLE)
         MACOSX_BUNDLE_GUI_IDENTIFIER "com.degmill.app"
         MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
         MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/docs/packaging/Info.plist.in"
         INSTALL_RPATH "@executable_path/../Frameworks"
     )
 else()

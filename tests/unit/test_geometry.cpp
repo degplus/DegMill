@@ -47,6 +47,7 @@
 #include "io/LegacyArtReader.hpp"
 #include "core/AppSettings.hpp"
 #include "core/BrandInfo.hpp"
+#include "core/StartupFileHelper.hpp"
 #include "core/SupportLinks.hpp"
 #include "core/ProjectDocument.hpp"
 #include "ui/ResponsiveToolGrid.hpp"
@@ -500,6 +501,7 @@ private slots:
     void testSimulationPerformanceAndParity();
     void testLegacyParsersInvalidInputSafety();
     void testNativeDegFullCamSimAndPostpRegression();
+    void testStartupFilePathResolution();
 
 private:
     std::string m_testFontPath;
@@ -28157,6 +28159,8 @@ void TestGeometry::testPhase10_3_ZeroGplAndPackagingMetadata() {
              QStringLiteral("CMakeLists.txt"),
              QStringLiteral("scripts/package_linux.sh"),
              QStringLiteral("scripts/package_deb.sh"),
+             QStringLiteral("scripts/package_appimage.sh"),
+             QStringLiteral("scripts/windows/degmill.iss"),
              QStringLiteral("scripts/build_apt_repo.sh"),
              QStringLiteral(".github/vcpkg-triplets/x64-windows-release.cmake"),
              QStringLiteral("tests/unit/test_geometry.cpp")}) {
@@ -28193,10 +28197,13 @@ void TestGeometry::testPhase10_3_ZeroGplAndPackagingMetadata() {
             QFile f(modPath);
             QVERIFY2(f.open(QIODevice::ReadOnly | QIODevice::Text), qPrintable(modPath));
             const QString txt = QString::fromUtf8(f.readAll());
-            QVERIFY2(!txt.contains(QStringLiteral("AppImage"), Qt::CaseInsensitive), qPrintable(modPath));
+            QVERIFY2(txt.contains(QStringLiteral(".AppImage")), qPrintable(modPath));
+            QVERIFY2(txt.contains(QStringLiteral("-setup.exe")), qPrintable(modPath));
             QVERIFY2(txt.contains(QStringLiteral("Experimental")), qPrintable(modPath));
             QVERIFY2(txt.contains(QStringLiteral("sudo apt install degmill")), qPrintable(modPath));
         }
+        QVERIFY(QFile::exists(QStringLiteral("docs/packaging/Info.plist.in")));
+        QVERIFY(QFile::exists(QStringLiteral("docs/packaging/degmill.xml")));
 
         for (const QString& pngPath : {
                  QStringLiteral("docs/assets/screenshots/degmill-dark-workspace.png"),
@@ -29498,6 +29505,58 @@ void TestGeometry::testNativeDegFullCamSimAndPostpRegression() {
         outFile.close();
         QVERIFY(QFileInfo(outNc).size() > 100);
     }
+}
+
+void TestGeometry::testStartupFilePathResolution() {
+    QTemporaryDir tmpDir;
+    QVERIFY(tmpDir.isValid());
+
+    const QString degPath = tmpDir.filePath(QStringLiteral("sample_project.deg"));
+    {
+        QFile f(degPath);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("PK");
+        f.close();
+    }
+
+    const QString upperDxfPath = tmpDir.filePath(QStringLiteral("PART_OUTLINE.DXF"));
+    {
+        QFile f(upperDxfPath);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("0\nEOF\n");
+        f.close();
+    }
+
+    const QString txtPath = tmpDir.filePath(QStringLiteral("notes.txt"));
+    {
+        QFile f(txtPath);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("hello");
+        f.close();
+    }
+
+    QString err;
+    const QString resolvedDeg = degmill::core::resolveStartupProjectPath(
+        QStringList{QStringLiteral("  "), degPath}, &err);
+    QVERIFY2(err.isEmpty(), qPrintable(err));
+    QCOMPARE(resolvedDeg, QFileInfo(degPath).canonicalFilePath());
+
+    const QString resolvedUrl = degmill::core::resolveStartupProjectPath(
+        QUrl::fromLocalFile(upperDxfPath).toString(), &err);
+    QVERIFY2(err.isEmpty(), qPrintable(err));
+    QCOMPARE(resolvedUrl, QFileInfo(upperDxfPath).canonicalFilePath());
+
+    QVERIFY(degmill::core::resolveStartupProjectPath(QStringList{}, &err).isEmpty());
+    QVERIFY(err.isEmpty());
+
+    QVERIFY(degmill::core::resolveStartupProjectPath(tmpDir.path(), &err).isEmpty());
+    QVERIFY(!err.isEmpty());
+
+    QVERIFY(degmill::core::resolveStartupProjectPath(txtPath, &err).isEmpty());
+    QVERIFY(!err.isEmpty());
+
+    QVERIFY(degmill::core::resolveStartupProjectPath(tmpDir.filePath(QStringLiteral("missing.deg")), &err).isEmpty());
+    QVERIFY(!err.isEmpty());
 }
 
 

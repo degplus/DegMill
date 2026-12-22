@@ -31,8 +31,8 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 # Verificación SHA-256 en Windows PowerShell
 Get-FileHash DegMill-1.0.0-windows-x64.zip -Algorithm SHA256</code></pre>
             <ul>
-              <li><strong>Linux:</strong> Instale mediante el repositorio APT firmado (<code>sudo apt install degmill</code>) o paquete <code>.deb</code> independiente, o extraiga el paquete portátil <code>.tar.gz</code> (opcional <code>./install-desktop.sh</code> para menú).</li>
-              <li><strong>Windows SmartScreen:</strong> Compilaciones GPL sin certificado comercial EV pueden mostrar <em>"Windows protegió su PC"</em>. Compruebe SHA-256 y pulse <strong>Más información → Ejecutar de todas formas</strong>.</li>
+              <li><strong>Linux:</strong> Instale mediante el repositorio APT firmado (<code>sudo apt install degmill</code>) o paquete <code>.deb</code> independiente, ejecute el <code>.AppImage</code> universal (cualquier distribución; marque como ejecutable y abra), o extraiga el paquete portátil <code>.tar.gz</code> (opcional <code>./install-desktop.sh</code> para menú y asociación de archivos <code>.deg</code>).</li>
+              <li><strong>Windows:</strong> Ejecute el instalador guiado <code>-setup.exe</code> (crea accesos directos y asocia archivos <code>.deg</code>) o extraiga el <code>.zip</code> portátil. Compilaciones GPL sin certificado comercial EV pueden mostrar <em>"Windows protegió su PC"</em> en SmartScreen: compruebe SHA-256 y pulse <strong>Más información → Ejecutar de todas formas</strong>.</li>
               <li><strong>macOS Gatekeeper:</strong> (Experimental / Probado por la Comunidad — compilado y validado en CI.) Al abrir por primera vez un <code>.app</code> sin notarizar, haga Control+clic → <strong>Abrir</strong>, o ejecute <code>xattr -dr com.apple.quarantine DegMill.app</code> tras comprobar SHA-256.</li>
             </ul>
           `

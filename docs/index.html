@@ -239,11 +239,12 @@
                 <h3 data-i18n="dlLinuxTitle">Linux (x86_64)</h3>
                 <span class="dl-pill" data-i18n="dlRecommended">Your OS</span>
               </div>
-              <p data-i18n="dlLinuxDesc">Portable .tar.gz bundle, .deb package, and APT repository (Ubuntu/Debian/LinuxCNC) including Qt 6, OpenCASCADE, and .degpost post-processors.</p>
+              <p data-i18n="dlLinuxDesc">Universal .AppImage, .deb package &amp; APT repository (Ubuntu/Debian/LinuxCNC), and portable .tar.gz with Qt 6, OpenCASCADE, and .degpost presets.</p>
             </div>
             <div class="dl-actions">
-              <a class="btn primary" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb" data-i18n="dlLinuxDebBtn">Download .deb (Ubuntu/Debian)</a>
-              <a class="btn sm" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-linux-x86_64.tar.gz" data-i18n="dlLinuxTarBtn">Download Portable .tar.gz</a>
+              <a class="btn primary" id="dl-linux-deb" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb" data-i18n="dlLinuxDebBtn">Download .deb (Ubuntu/Debian)</a>
+              <a class="btn sm" id="dl-linux-appimage" href="https://github.com/degplus/DegMill/releases/latest" data-i18n="dlLinuxAppImageBtn" hidden>Download .AppImage (All Distros)</a>
+              <a class="btn sm" id="dl-linux-tar" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-linux-x86_64.tar.gz" data-i18n="dlLinuxTarBtn">Download Portable .tar.gz</a>
             </div>
           </article>
 
@@ -253,10 +254,11 @@
                 <h3 data-i18n="dlWinTitle">Windows (x64)</h3>
                 <span class="dl-pill" data-i18n="dlRecommended">Your OS</span>
               </div>
-              <p data-i18n="dlWinDesc">Portable .zip archive with MSVC &amp; OpenMP runtimes, Qt 6, OpenCASCADE, and .degpost post-processors ready to run.</p>
+              <p data-i18n="dlWinDesc">Windows x64 installer (.exe) and portable .zip archive with MSVC &amp; OpenMP runtimes, Qt 6, OpenCASCADE, and .degpost post-processors.</p>
             </div>
             <div class="dl-actions">
-              <a class="btn primary" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip" data-i18n="dlWinBtn">Download .zip (Windows x64)</a>
+              <a class="btn primary" id="dl-win-primary" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip" data-i18n="dlWinBtn">Download .zip (Windows x64)</a>
+              <a class="btn sm" id="dl-win-secondary" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip" data-i18n="dlWinZipBtn" hidden>Download Portable .zip</a>
             </div>
           </article>
 
@@ -272,13 +274,13 @@
               <p data-i18n="dlMacDesc">Portable unsigned .app bundle (Experimental / Community-Tested — built &amp; unit-tested in CI, awaiting physical Mac verification; feedback welcome on GitHub).</p>
             </div>
             <div class="dl-actions">
-              <a class="btn primary" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip" data-i18n="dlMacBtn">Download .zip (macOS arm64)</a>
+              <a class="btn primary" id="dl-mac-primary" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip" data-i18n="dlMacBtn">Download .zip (macOS arm64)</a>
             </div>
           </article>
         </div>
 
         <div class="dl-release-bar">
-          <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/SHA256SUMS.txt" data-i18n="dlShaLink">SHA256SUMS.txt (v1.0.0)</a>
+          <a id="dl-sha-link" href="https://github.com/degplus/DegMill/releases/download/v1.0.0/SHA256SUMS.txt" data-i18n="dlShaLink">SHA256SUMS.txt (v1.0.0)</a>
           <span aria-hidden="true">•</span>
           <a href="https://github.com/degplus/DegMill/releases/latest" target="_blank" rel="noopener" data-i18n="dlAllReleasesLink">All Releases &amp; Notes on GitHub</a>
         </div>

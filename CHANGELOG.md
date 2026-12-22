@@ -7,9 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- Cross-platform startup file opening for `.deg`, `.art`, `.dxf`, and `.svg` via CLI positional argument and macOS `QFileOpenEvent` (`StartupFileHelper.hpp`, `src/main.cpp`, `MainWindow::openFileFromShell`), with macOS `CFBundleDocumentTypes` in `docs/packaging/Info.plist.in` and Linux `shared-mime-info` rules in `docs/packaging/degmill.xml`.
+- Guided Windows `x64` Inno Setup installer (`scripts/windows/degmill.iss`) generating `DegMill-<version>-windows-x64-setup.exe` in `.github/workflows/build-release.yml` with per-user or system-wide installation, Start Menu/Desktop shortcuts, and `.deg` file association.
+- Universal Linux `.AppImage` packaging script (`scripts/package_appimage.sh`) integrated into `.github/workflows/build-release.yml`, plus `.deg` MIME integration in `.deb` and portable `.tar.gz` bundles.
 - Bilingual/trilingual (`EN`, `PT-BR`, `ES`) static **Privacy Policy** (`docs/privacy.html`) and **Terms of Service** (`docs/terms.html`) pages linked from the website footer and staged in the GitHub Pages workflow.
 
 ### Changed
+- Updated `docs/index.html` and `docs/assets/site.js` to dynamically hydrate version labels and release download links from GitHub's latest release API (falling back safely to `v1.0.0`), and documented `.AppImage` / `-setup.exe` / `.deg` file associations across `README.md`, `docs/packaging/BUILD_PLATFORMS.md`, and `docs/manual/data/{en,pt,es}/mod01.js`.
 - Activated voluntary support channels in `docs/assets/site.js` (`Ko-fi`, `Stripe Pix BRL`, and `MetaMask EVM` across Ethereum, BNB Chain, Polygon, Base, Arbitrum, and Optimism) and enabled `ko_fi: degplus` in `.github/FUNDING.yml`.
 - Added direct per-OS `v1.0.0` binary download links (`.deb`, `.tar.gz`, Windows `.zip`, macOS `.zip`, and `SHA256SUMS.txt`) at the top and download table of `README.md`, in the OS-detected Hero CTA button, and in the `#downloads` cards of `docs/index.html` (`EN`, `PT-BR`, `ES`).
 - Separated **Website** and direct **Downloads (Releases)** links in `README.md` (with platform-specific release links and updated `Voluntary Support` wording).

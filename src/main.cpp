@@ -4,9 +4,13 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QCoreApplication>
+#include <QFileOpenEvent>
 #include <QIcon>
 #include <QLibraryInfo>
+#include <QMessageBox>
+#include <QPointer>
 #include <QStyleFactory>
+#include <QTimer>
 #include <QTranslator>
 #include <clocale>
 #include <cstdio>
@@ -15,9 +19,53 @@
 #include <string>
 #include "core/AppSettings.hpp"
 #include "core/BrandInfo.hpp"
+#include "core/StartupFileHelper.hpp"
 #include "ui/MainWindow.hpp"
 #include "ui/SplashScreen.hpp"
 #include <QThread>
+
+namespace {
+
+/// Handles macOS Finder QFileOpenEvent during startup and while the app is running.
+class StartupFileOpenFilter final : public QObject {
+public:
+    explicit StartupFileOpenFilter(QObject* parent = nullptr) : QObject(parent) {}
+
+    void attachMainWindow(degmill::ui::MainWindow* window) { m_mainWindow = window; }
+    [[nodiscard]] QString takePendingFile() {
+        QString out = m_pendingFile;
+        m_pendingFile.clear();
+        return out;
+    }
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override {
+        if (event && event->type() == QEvent::FileOpen) {
+            auto* fileEvent = static_cast<QFileOpenEvent*>(event);
+            const QString filePath = fileEvent->file();
+            if (!filePath.isEmpty()) {
+                if (m_mainWindow) {
+                    QPointer<degmill::ui::MainWindow> target(m_mainWindow);
+                    QTimer::singleShot(0, target, [target, filePath]() {
+                        if (target) {
+                            target->openFileFromShell(filePath, true);
+                        }
+                    });
+                } else {
+                    m_pendingFile = filePath;
+                }
+            }
+            return true;
+        }
+        return QObject::eventFilter(watched, event);
+    }
+
+private:
+    QPointer<degmill::ui::MainWindow> m_mainWindow;
+    QString m_pendingFile;
+};
+
+} // namespace
 
 int main(int argc, char* argv[]) {
     // Sanitize fontconfig cache: broken symlinks pointing to mismatched cache formats (e.g. cache-12)
@@ -102,6 +150,10 @@ int main(int argc, char* argv[]) {
         {QStringLiteral("v"), QStringLiteral("version")},
         QCoreApplication::translate("main", "Displays version and license information."));
     parser.addOption(versionOpt);
+    parser.addPositionalArgument(
+        QStringLiteral("file"),
+        QCoreApplication::translate("main", "Optional project or vector file to open (.deg, .art, .dxf, .svg)."),
+        QStringLiteral("[file]"));
     parser.process(app);
     if (parser.isSet(versionOpt)) {
         std::printf("%s %s\n"
@@ -114,6 +166,12 @@ int main(int argc, char* argv[]) {
                     degmill::core::BrandInfo::kAuthorName);
         return 0;
     }
+
+    StartupFileOpenFilter fileOpenFilter(&app);
+    app.installEventFilter(&fileOpenFilter);
+
+    QString cliFileError;
+    QString initialFilePath = degmill::core::resolveStartupProjectPath(parser.positionalArguments(), &cliFileError);
 
     // Apply clean modern dark style compatible with legacy systems
     app.setStyle(QStyleFactory::create(QStringLiteral("Fusion")));
@@ -160,6 +218,31 @@ int main(int argc, char* argv[]) {
 
     mainWindow.show();
     splash.finish(&mainWindow);
+    fileOpenFilter.attachMainWindow(&mainWindow);
+
+    if (initialFilePath.isEmpty()) {
+        const QString finderPending = fileOpenFilter.takePendingFile();
+        if (!finderPending.isEmpty()) {
+            initialFilePath = degmill::core::resolveStartupProjectPath(finderPending, &cliFileError);
+        }
+    }
+
+    if (!initialFilePath.isEmpty()) {
+        mainWindow.setSuppressStartupRecovery(true);
+        QPointer<degmill::ui::MainWindow> target(&mainWindow);
+        QTimer::singleShot(0, target, [target, initialFilePath]() {
+            if (target) {
+                target->openFileFromShell(initialFilePath, false);
+            }
+        });
+    } else if (!cliFileError.isEmpty()) {
+        QPointer<degmill::ui::MainWindow> target(&mainWindow);
+        QTimer::singleShot(0, target, [target, cliFileError]() {
+            if (target) {
+                QMessageBox::warning(target, QCoreApplication::translate("main", "Open Project"), cliFileError);
+            }
+        });
+    }
 
     return app.exec();
 }

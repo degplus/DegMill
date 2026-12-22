@@ -94,6 +94,9 @@ public:
     void applyTheme(bool isLight);
     [[nodiscard]] bool isLightTheme() const noexcept { return m_isLightTheme; }
 
+    void openFileFromShell(const QString& filePath, bool confirmUnsaved = true);
+    void setSuppressStartupRecovery(bool suppress) noexcept { m_suppressStartupRecovery = suppress; }
+
     [[nodiscard]] nlohmann::json exportWorkspaceLayoutJson() const;
     bool applyWorkspaceLayoutJson(const nlohmann::json& j, bool persistToSettings = true);
     void resetWorkspaceLayout();
@@ -621,6 +624,7 @@ private:
     QPointer<QAction>                      m_actFilePrint{nullptr};
     QPointer<QAction>                      m_actFileExportPdf{nullptr};
     QTimer*                                m_autoSaveTimer{nullptr};
+    bool                                   m_suppressStartupRecovery{false};
 
     std::unique_ptr<FileProjectController> m_fileController;
     std::unique_ptr<CamUiController>       m_camController;

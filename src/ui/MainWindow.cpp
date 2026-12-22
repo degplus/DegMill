@@ -3949,6 +3949,10 @@ void MainWindow::onOpenRecentProject(const QString& path) {
     m_fileController->onOpenRecentProject(path);
 }
 
+void MainWindow::openFileFromShell(const QString& filePath, bool confirmUnsaved) {
+    m_fileController->openFileFromShell(filePath, confirmUnsaved);
+}
+
 void MainWindow::recordRecentProject(const QString& path) {
     m_fileController->recordRecentProject(path);
 }

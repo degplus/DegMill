@@ -22,6 +22,7 @@ const SITE_I18N = {
     ctaPrimary: "Download v1.0.0",
     ctaDownloadLinux: "Download for Linux (.deb)",
     ctaDownloadWindows: "Download for Windows (x64)",
+    ctaDownloadWindowsExe: "Download Installer (.exe)",
     ctaDownloadMac: "Download for macOS (.zip)",
     ctaManual: "User Manual",
     ctaSource: "Source Code",
@@ -82,16 +83,19 @@ const SITE_I18N = {
     dlTitle: "Download DegMill v1.0.0",
     dlSub: "Portable, self-contained builds for Linux, Windows, and macOS published on GitHub Releases with SHA-256 checksums.",
     dlLinuxTitle: "Linux (x86_64)",
-    dlLinuxDesc: "Portable .tar.gz bundle, .deb package, and APT repository (Ubuntu/Debian/LinuxCNC) including Qt 6, OpenCASCADE, and .degpost post-processors.",
+    dlLinuxDesc: "Universal .AppImage, .deb package & APT repository (Ubuntu/Debian/LinuxCNC), and portable .tar.gz with Qt 6, OpenCASCADE, and .degpost presets.",
     dlWinTitle: "Windows (x64)",
-    dlWinDesc: "Portable .zip archive with MSVC & OpenMP runtimes, Qt 6, OpenCASCADE, and .degpost post-processors ready to run.",
+    dlWinDesc: "Windows x64 installer (.exe) and portable .zip archive with MSVC & OpenMP runtimes, Qt 6, OpenCASCADE, and .degpost post-processors.",
     dlMacTitle: "macOS (Apple Silicon)",
     dlMacDesc: "Portable unsigned .app bundle (Experimental / Community-Tested — built & unit-tested in CI, awaiting physical Mac verification; feedback welcome on GitHub).",
     dlExperimental: "Experimental",
     dlRecommended: "Your OS",
     dlLinuxDebBtn: "Download .deb (Ubuntu/Debian)",
+    dlLinuxAppImageBtn: "Download .AppImage (All Distros)",
     dlLinuxTarBtn: "Download Portable .tar.gz",
     dlWinBtn: "Download .zip (Windows x64)",
+    dlWinExeBtn: "Download Installer (.exe)",
+    dlWinZipBtn: "Download Portable .zip",
     dlMacBtn: "Download .zip (macOS arm64)",
     dlShaLink: "SHA256SUMS.txt (v1.0.0)",
     dlAllReleasesLink: "All Releases & Notes on GitHub",
@@ -179,6 +183,7 @@ const SITE_I18N = {
     ctaPrimary: "Baixar v1.0.0",
     ctaDownloadLinux: "Baixar para Linux (.deb)",
     ctaDownloadWindows: "Baixar para Windows (x64)",
+    ctaDownloadWindowsExe: "Baixar Instalador (.exe)",
     ctaDownloadMac: "Baixar para macOS (.zip)",
     ctaManual: "Manual do Usuário",
     ctaSource: "Código-Fonte",
@@ -239,16 +244,19 @@ const SITE_I18N = {
     dlTitle: "Baixar DegMill v1.0.0",
     dlSub: "Pacotes portáteis e independentes para Linux, Windows e macOS publicados no GitHub Releases com somas SHA-256.",
     dlLinuxTitle: "Linux (x86_64)",
-    dlLinuxDesc: "Pacote portátil .tar.gz, pacote .deb e repositório APT (Ubuntu/Debian/LinuxCNC) com Qt 6, OpenCASCADE e pós-processadores .degpost.",
+    dlLinuxDesc: "AppImage universal, pacote .deb e repositório APT (Ubuntu/Debian/LinuxCNC), e pacote portátil .tar.gz com Qt 6, OpenCASCADE e pós-processadores .degpost.",
     dlWinTitle: "Windows (x64)",
-    dlWinDesc: "Pacote portátil .zip com runtimes MSVC e OpenMP, Qt 6, OpenCASCADE e pós-processadores .degpost prontos para uso.",
+    dlWinDesc: "Instalador Windows x64 (.exe) e pacote portátil .zip com runtimes MSVC e OpenMP, Qt 6, OpenCASCADE e pós-processadores .degpost prontos para uso.",
     dlMacTitle: "macOS (Apple Silicon)",
     dlMacDesc: "Pacote portátil .app sem assinatura (Experimental / Testado pela Comunidade — compilado e validado por testes no CI, aguardando verificação em Mac físico; relatos são bem-vindos no GitHub).",
     dlExperimental: "Experimental",
     dlRecommended: "Seu Sistema",
     dlLinuxDebBtn: "Baixar .deb (Ubuntu/Debian)",
+    dlLinuxAppImageBtn: "Baixar .AppImage (Outras Distros)",
     dlLinuxTarBtn: "Baixar .tar.gz Portátil",
     dlWinBtn: "Baixar .zip (Windows x64)",
+    dlWinExeBtn: "Baixar Instalador (.exe)",
+    dlWinZipBtn: "Baixar .zip Portátil",
     dlMacBtn: "Baixar .zip (macOS arm64)",
     dlShaLink: "SHA256SUMS.txt (v1.0.0)",
     dlAllReleasesLink: "Todos os Lançamentos no GitHub",
@@ -336,6 +344,7 @@ const SITE_I18N = {
     ctaPrimary: "Descargar v1.0.0",
     ctaDownloadLinux: "Descargar para Linux (.deb)",
     ctaDownloadWindows: "Descargar para Windows (x64)",
+    ctaDownloadWindowsExe: "Descargar Instalador (.exe)",
     ctaDownloadMac: "Descargar para macOS (.zip)",
     ctaManual: "Manual de Usuario",
     ctaSource: "Código Fuente",
@@ -396,16 +405,19 @@ const SITE_I18N = {
     dlTitle: "Descargar DegMill v1.0.0",
     dlSub: "Paquetes portátiles e independientes para Linux, Windows y macOS publicados en GitHub Releases con sumas SHA-256.",
     dlLinuxTitle: "Linux (x86_64)",
-    dlLinuxDesc: "Paquete portátil .tar.gz, paquete .deb y repositorio APT (Ubuntu/Debian/LinuxCNC) con Qt 6, OpenCASCADE y posprocesadores .degpost.",
+    dlLinuxDesc: "AppImage universal, paquete .deb y repositorio APT (Ubuntu/Debian/LinuxCNC), y paquete portátil .tar.gz con Qt 6, OpenCASCADE y posprocesadores .degpost.",
     dlWinTitle: "Windows (x64)",
-    dlWinDesc: "Archivo portátil .zip con runtimes MSVC y OpenMP, Qt 6, OpenCASCADE y posprocesadores .degpost listos para usar.",
+    dlWinDesc: "Instalador Windows x64 (.exe) y archivo portátil .zip con runtimes MSVC y OpenMP, Qt 6, OpenCASCADE y posprocesadores .degpost listos para usar.",
     dlMacTitle: "macOS (Apple Silicon)",
     dlMacDesc: "Paquete portátil .app sin firma (Experimental / Probado por la Comunidad — compilado y validado con pruebas en CI, pendiente de verificación en Mac físico; comentarios bienvenidos en GitHub).",
     dlExperimental: "Experimental",
     dlRecommended: "Tu Sistema",
     dlLinuxDebBtn: "Descargar .deb (Ubuntu/Debian)",
+    dlLinuxAppImageBtn: "Descargar .AppImage (Otras Distros)",
     dlLinuxTarBtn: "Descargar .tar.gz Portátil",
     dlWinBtn: "Descargar .zip (Windows x64)",
+    dlWinExeBtn: "Descargar Instalador (.exe)",
+    dlWinZipBtn: "Descargar .zip Portátil",
     dlMacBtn: "Descargar .zip (macOS arm64)",
     dlShaLink: "SHA256SUMS.txt (v1.0.0)",
     dlAllReleasesLink: "Todos los Lanzamientos en GitHub",
@@ -529,6 +541,140 @@ let activeShotMode = "dark";
 let activeLang = "en";
 let showcaseTimer = null;
 
+const DEFAULT_RELEASE_VERSION = "1.0.0";
+let activeReleaseInfo = {
+  version: DEFAULT_RELEASE_VERSION,
+  tag: `v${DEFAULT_RELEASE_VERSION}`,
+  assets: {
+    [`degmill_${DEFAULT_RELEASE_VERSION}_amd64.deb`]: `https://github.com/degplus/DegMill/releases/download/v${DEFAULT_RELEASE_VERSION}/degmill_${DEFAULT_RELEASE_VERSION}_amd64.deb`,
+    [`DegMill-${DEFAULT_RELEASE_VERSION}-linux-x86_64.tar.gz`]: `https://github.com/degplus/DegMill/releases/download/v${DEFAULT_RELEASE_VERSION}/DegMill-${DEFAULT_RELEASE_VERSION}-linux-x86_64.tar.gz`,
+    [`DegMill-${DEFAULT_RELEASE_VERSION}-windows-x64.zip`]: `https://github.com/degplus/DegMill/releases/download/v${DEFAULT_RELEASE_VERSION}/DegMill-${DEFAULT_RELEASE_VERSION}-windows-x64.zip`,
+    [`DegMill-${DEFAULT_RELEASE_VERSION}-macos.zip`]: `https://github.com/degplus/DegMill/releases/download/v${DEFAULT_RELEASE_VERSION}/DegMill-${DEFAULT_RELEASE_VERSION}-macos.zip`,
+    "SHA256SUMS.txt": `https://github.com/degplus/DegMill/releases/download/v${DEFAULT_RELEASE_VERSION}/SHA256SUMS.txt`
+  }
+};
+
+function releaseAssetUrl(fileName) {
+  if (activeReleaseInfo.assets && activeReleaseInfo.assets[fileName]) {
+    return activeReleaseInfo.assets[fileName];
+  }
+  return `https://github.com/degplus/DegMill/releases/download/${encodeURIComponent(activeReleaseInfo.tag)}/${encodeURIComponent(fileName)}`;
+}
+
+function applyReleaseMetadata(dict) {
+  const ver = activeReleaseInfo.version || DEFAULT_RELEASE_VERSION;
+  const tag = activeReleaseInfo.tag || `v${ver}`;
+  const assets = activeReleaseInfo.assets || {};
+  const replaceVer = (text) => String(text || "").replaceAll("v1.0.0", tag).replaceAll("1.0.0", ver);
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (!dict[key]) return;
+    if (key === "heroEyebrow" || key === "ctaPrimary" || key === "dlTitle" || key === "dlShaLink" || key === "verifySha" || key === "footerLeft") {
+      el.textContent = replaceVer(dict[key]);
+    }
+  });
+
+  const debName = `degmill_${ver}_amd64.deb`;
+  const appImageName = `DegMill-${ver}-linux-x86_64.AppImage`;
+  const tarName = `DegMill-${ver}-linux-x86_64.tar.gz`;
+  const winExeName = `DegMill-${ver}-windows-x64-setup.exe`;
+  const winZipName = `DegMill-${ver}-windows-x64.zip`;
+  const macZipName = `DegMill-${ver}-macos.zip`;
+
+  const hasAppImage = Boolean(assets[appImageName]);
+  const hasWinExe = Boolean(assets[winExeName]);
+
+  const linuxDebEl = document.getElementById("dl-linux-deb");
+  if (linuxDebEl) linuxDebEl.href = releaseAssetUrl(debName);
+
+  const linuxAppImageEl = document.getElementById("dl-linux-appimage");
+  if (linuxAppImageEl) {
+    linuxAppImageEl.hidden = !hasAppImage;
+    if (hasAppImage) linuxAppImageEl.href = releaseAssetUrl(appImageName);
+  }
+
+  const linuxTarEl = document.getElementById("dl-linux-tar");
+  if (linuxTarEl) linuxTarEl.href = releaseAssetUrl(tarName);
+
+  const winPrimaryEl = document.getElementById("dl-win-primary");
+  const winSecondaryEl = document.getElementById("dl-win-secondary");
+  if (winPrimaryEl) {
+    if (hasWinExe) {
+      winPrimaryEl.textContent = dict.dlWinExeBtn || dict.dlWinBtn;
+      winPrimaryEl.href = releaseAssetUrl(winExeName);
+      if (winSecondaryEl) {
+        winSecondaryEl.hidden = false;
+        winSecondaryEl.textContent = dict.dlWinZipBtn || dict.dlWinBtn;
+        winSecondaryEl.href = releaseAssetUrl(winZipName);
+      }
+    } else {
+      winPrimaryEl.textContent = dict.dlWinBtn;
+      winPrimaryEl.href = releaseAssetUrl(winZipName);
+      if (winSecondaryEl) winSecondaryEl.hidden = true;
+    }
+  }
+
+  const macEl = document.getElementById("dl-mac-primary");
+  if (macEl) macEl.href = releaseAssetUrl(macZipName);
+
+  const shaEl = document.getElementById("dl-sha-link");
+  if (shaEl) shaEl.href = releaseAssetUrl("SHA256SUMS.txt");
+
+  const os = detectVisitorOs();
+  const primaryCta = document.getElementById("hero-primary-cta");
+  if (primaryCta) {
+    if (os === "linux") {
+      primaryCta.textContent = dict.ctaDownloadLinux;
+      primaryCta.href = releaseAssetUrl(debName);
+    } else if (os === "windows") {
+      primaryCta.textContent = hasWinExe ? (dict.ctaDownloadWindowsExe || dict.ctaDownloadWindows) : dict.ctaDownloadWindows;
+      primaryCta.href = hasWinExe ? releaseAssetUrl(winExeName) : releaseAssetUrl(winZipName);
+    } else if (os === "macos") {
+      primaryCta.textContent = dict.ctaDownloadMac;
+      primaryCta.href = releaseAssetUrl(macZipName);
+    } else {
+      primaryCta.textContent = replaceVer(dict.ctaPrimary);
+      primaryCta.href = "#downloads";
+    }
+  }
+}
+
+async function hydrateLatestRelease() {
+  const cacheKey = "degmill_latest_release_v1";
+  const applyPayload = (payload) => {
+    if (!payload || !payload.tag_name || !Array.isArray(payload.assets)) return false;
+    const tag = String(payload.tag_name).trim();
+    const version = tag.replace(/^v/i, "");
+    const assets = {};
+    payload.assets.forEach((item) => {
+      if (item && item.name && item.browser_download_url) {
+        assets[item.name] = item.browser_download_url;
+      }
+    });
+    activeReleaseInfo = { version, tag, assets };
+    applyReleaseMetadata(SITE_I18N[activeLang] || SITE_I18N.en);
+    return true;
+  };
+
+  try {
+    const cached = sessionStorage.getItem(cacheKey);
+    if (cached && applyPayload(JSON.parse(cached))) return;
+  } catch (_) {}
+
+  if (typeof fetch !== "function") return;
+  try {
+    const res = await fetch("https://api.github.com/repos/degplus/DegMill/releases/latest", {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (applyPayload(data)) {
+      try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch (_) {}
+    }
+  } catch (_) {}
+}
+
 function prefersReducedMotion() {
   return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 }
@@ -592,28 +738,7 @@ function applyLanguage(lang) {
     if (dict[key]) el.textContent = dict[key];
   });
 
-  const os = detectVisitorOs();
-  const primaryCta = document.getElementById("hero-primary-cta");
-  if (primaryCta) {
-    const directUrls = {
-      linux: "https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb",
-      windows: "https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip",
-      macos: "https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip"
-    };
-    if (os === "linux") {
-      primaryCta.textContent = dict.ctaDownloadLinux;
-      primaryCta.href = directUrls.linux;
-    } else if (os === "windows") {
-      primaryCta.textContent = dict.ctaDownloadWindows;
-      primaryCta.href = directUrls.windows;
-    } else if (os === "macos") {
-      primaryCta.textContent = dict.ctaDownloadMac;
-      primaryCta.href = directUrls.macos;
-    } else {
-      primaryCta.textContent = dict.ctaPrimary;
-      primaryCta.href = "#downloads";
-    }
-  }
+  applyReleaseMetadata(dict);
 
   document.querySelectorAll("[data-lang-btn]").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === code);
@@ -834,6 +959,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   applyLanguage(lang);
   initSupportSection();
+  hydrateLatestRelease();
   SHOT_ORDER.forEach((key) => {
     const pre = new Image();
     pre.src = SHOT_META[key].src;

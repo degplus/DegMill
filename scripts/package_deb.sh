@@ -28,11 +28,16 @@ mkdir -p \
     "$DEB_STAGE/opt/degmill" \
     "$DEB_STAGE/usr/bin" \
     "$DEB_STAGE/usr/share/applications" \
+    "$DEB_STAGE/usr/share/mime/packages" \
     "$DEB_STAGE/usr/share/doc/degmill"
 
 cp -a "$BUNDLE_DIR/." "$DEB_STAGE/opt/degmill/"
-rm -f "$DEB_STAGE/opt/degmill/install-desktop.sh" "$DEB_STAGE/opt/degmill/degmill.desktop"
+rm -f "$DEB_STAGE/opt/degmill/install-desktop.sh" "$DEB_STAGE/opt/degmill/degmill.desktop" "$DEB_STAGE/opt/degmill/degmill.xml"
 ln -s "/opt/degmill/DegMill.sh" "$DEB_STAGE/usr/bin/degmill"
+
+if [[ -f "$ROOT_DIR/docs/packaging/degmill.xml" ]]; then
+    cp -f "$ROOT_DIR/docs/packaging/degmill.xml" "$DEB_STAGE/usr/share/mime/packages/degmill.xml"
+fi
 
 cat > "$DEB_STAGE/usr/share/applications/degmill.desktop" <<'EOF'
 [Desktop Entry]
@@ -44,6 +49,7 @@ Exec=/usr/bin/degmill %F
 Icon=degmill
 Terminal=false
 Categories=Graphics;Engineering;3DGraphics;
+MimeType=application/x-degmill;
 StartupWMClass=degmill
 EOF
 
@@ -98,6 +104,9 @@ set -e
 if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
 fi
+if command -v update-mime-database >/dev/null 2>&1; then
+    update-mime-database /usr/share/mime >/dev/null 2>&1 || true
+fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
 fi
@@ -109,6 +118,9 @@ cat > "$DEB_STAGE/DEBIAN/postrm" <<'EOF'
 set -e
 if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+fi
+if command -v update-mime-database >/dev/null 2>&1; then
+    update-mime-database /usr/share/mime >/dev/null 2>&1 || true
 fi
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
     gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
@@ -128,7 +140,8 @@ for req_path in \
     "./opt/degmill/degmill" \
     "./opt/degmill/licenses/LGPL-3.0.txt" \
     "./usr/bin/degmill" \
-    "./usr/share/applications/degmill.desktop"; do
+    "./usr/share/applications/degmill.desktop" \
+    "./usr/share/mime/packages/degmill.xml"; do
     if ! grep -Fq "$req_path" <<<"$DEB_CONTENTS"; then
         echo "ERROR: Missing expected path in .deb archive: $req_path" >&2
         exit 1

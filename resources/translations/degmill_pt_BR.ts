@@ -18580,5 +18580,25 @@ Use Alinhar à Âncora (Shift+F9) para 2 vetores, ou Centralizar no Modelo (F9).
         <source>Starting DegMill...</source>
         <translation>Iniciando DegMill...</translation>
     </message>
+    <message>
+        <source>Optional project or vector file to open (.deg, .art, .dxf, .svg).</source>
+        <translation>Arquivo de projeto ou vetores opcional para abrir (.deg, .art, .dxf, .svg).</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Abrir Projeto</translation>
+    </message>
+    <message>
+        <source>File does not exist: %1</source>
+        <translation>O arquivo não existe: %1</translation>
+    </message>
+    <message>
+        <source>Expected a project file, not a directory: %1</source>
+        <translation>Era esperado um arquivo de projeto, não um diretório: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported file format &quot;%1&quot;. Supported formats: .deg, .art, .dxf, .svg.</source>
+        <translation>Formato de arquivo não suportado &quot;%1&quot;. Formatos suportados: .deg, .art, .dxf, .svg.</translation>
+    </message>
 </context>
 </TS>

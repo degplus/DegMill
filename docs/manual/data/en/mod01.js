@@ -31,8 +31,8 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 # Windows PowerShell SHA-256 verification
 Get-FileHash DegMill-1.0.0-windows-x64.zip -Algorithm SHA256</code></pre>
             <ul>
-              <li><strong>Linux:</strong> Install via the signed APT repository (<code>sudo apt install degmill</code>) or standalone <code>.deb</code> package, or extract the portable <code>.tar.gz</code> archive (optional <code>./install-desktop.sh</code> for application launcher).</li>
-              <li><strong>Windows SmartScreen:</strong> Community GPL releases without commercial EV code-signing certificates may trigger SmartScreen on first launch. Verify SHA-256, then click <strong>More info → Run anyway</strong>.</li>
+              <li><strong>Linux:</strong> Install via the signed APT repository (<code>sudo apt install degmill</code>) or standalone <code>.deb</code> package, run the universal <code>.AppImage</code> (all distributions; mark executable and run), or extract the portable <code>.tar.gz</code> archive (optional <code>./install-desktop.sh</code> for launcher &amp; <code>.deg</code> MIME association).</li>
+              <li><strong>Windows:</strong> Run the guided <code>-setup.exe</code> installer (creates Start Menu/Desktop shortcuts and associates <code>.deg</code> files) or extract the portable <code>.zip</code>. Community GPL releases without commercial EV code-signing certificates may trigger SmartScreen on first launch: verify SHA-256, then click <strong>More info → Run anyway</strong>.</li>
               <li><strong>macOS Gatekeeper:</strong> (Experimental / Community-Tested — built &amp; unit-tested in CI.) On first launch of an unsigned <code>.app</code>, Control-click → <strong>Open</strong>, or run <code>xattr -dr com.apple.quarantine DegMill.app</code> after SHA-256 verification.</li>
             </ul>
           `

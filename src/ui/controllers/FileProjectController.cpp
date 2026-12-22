@@ -23,6 +23,7 @@
 #include "ui/ModelSetupDialog.hpp"
 #include "core/AppSettings.hpp"
 #include "core/AssetLibrary.hpp"
+#include "core/StartupFileHelper.hpp"
 #include "geometry/CadFileIO.hpp"
 #include "cam/SimulationBlock.hpp"
 #include "cam/SimulationPlayer.hpp"
@@ -119,6 +120,21 @@ void FileProjectController::onOpenProject() {
 
     settings.setValue(QStringLiteral("Paths/OpenProject"), QFileInfo(path).absolutePath());
     m_mw.onOpenRecentProject(path);
+}
+
+void FileProjectController::openFileFromShell(const QString& filePath, bool confirmUnsaved) {
+    QString err;
+    const QString resolved = core::resolveStartupProjectPath(filePath, &err);
+    if (resolved.isEmpty()) {
+        if (!err.isEmpty()) {
+            QMessageBox::warning(&m_mw, MainWindow::tr("Open Project"), err);
+        }
+        return;
+    }
+    if (confirmUnsaved && m_mw.m_isModelOpen && !m_mw.maybeSave()) {
+        return;
+    }
+    m_mw.onOpenRecentProject(resolved);
 }
 
 void FileProjectController::onOpenRecentProject(const QString& path) {
@@ -823,6 +839,7 @@ void FileProjectController::clearRecoveryDraft() {
 }
 
 void FileProjectController::checkRecoveryDraft() {
+    if (m_mw.m_suppressStartupRecovery || m_mw.m_isModelOpen) return;
     const QString degPath = recoveryDegFilePath();
     if (!QFileInfo::exists(degPath)) return;
 

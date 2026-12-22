@@ -43,7 +43,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build patchelf \
+            build-essential cmake ninja-build patchelf curl \
             qt6-base-dev qt6-svg-dev qt6-l10n-tools \
             libocct-foundation-dev libocct-modeling-data-dev \
             libocct-modeling-algorithms-dev libocct-data-exchange-dev \
@@ -71,6 +71,10 @@ jobs:
         run: |
           VERSION="${{ inputs.version_tag }}" BUNDLE_NAME="DegMill-${{ inputs.version_tag }}-linux-x86_64" ./scripts/package_deb.sh
 
+      - name: Package Universal .AppImage
+        run: |
+          VERSION="${{ inputs.version_tag }}" BUNDLE_NAME="DegMill-${{ inputs.version_tag }}-linux-x86_64" ALLOW_DOWNLOAD_APPIMAGETOOL=1 ./scripts/package_appimage.sh
+
       - name: Upload Linux Bundle
         uses: actions/upload-artifact@v4
         with:
@@ -82,6 +86,12 @@ jobs:
         with:
           name: degmill-${{ inputs.version_tag }}-amd64-deb
           path: dist/degmill_${{ inputs.version_tag }}_amd64.deb
+
+      - name: Upload Linux .AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: DegMill-${{ inputs.version_tag }}-linux-x86_64-AppImage
+          path: dist/DegMill-${{ inputs.version_tag }}-linux-x86_64.AppImage
 
   windows-x64:
     name: Windows (x64 MSVC)
@@ -239,11 +249,50 @@ jobs:
           }
           Compress-Archive -Path "$stage\*" -DestinationPath "dist\DegMill-${{ inputs.version_tag }}-windows-x64.zip" -Force
 
+          $iscc = ""
+          foreach ($cand in @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe"
+          )) {
+            if (Test-Path $cand) { $iscc = $cand; break }
+          }
+          if (!$iscc) {
+            $cmd = Get-Command iscc.exe -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+          }
+          if (!$iscc) {
+            choco install innosetup -y --no-progress
+            foreach ($cand in @(
+              "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+              "C:\Program Files\Inno Setup 6\ISCC.exe"
+            )) {
+              if (Test-Path $cand) { $iscc = $cand; break }
+            }
+          }
+          if (!$iscc) {
+            throw "Could not locate Inno Setup compiler (ISCC.exe)."
+          }
+          & $iscc `
+            "/DMyAppVersion=${{ inputs.version_tag }}" `
+            "/DStageDir=$((Resolve-Path $stage).Path)" `
+            "/DRepoRoot=$PWD" `
+            "/DOutputDir=$PWD\dist" `
+            "scripts\windows\degmill.iss"
+          if (!(Test-Path "dist\DegMill-${{ inputs.version_tag }}-windows-x64-setup.exe")) {
+            throw "Expected Windows installer EXE was not generated."
+          }
+
       - name: Upload Windows Bundle
         uses: actions/upload-artifact@v4
         with:
           name: DegMill-${{ inputs.version_tag }}-windows-x64
           path: dist/DegMill-${{ inputs.version_tag }}-windows-x64.zip
+
+      - name: Upload Windows Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: DegMill-${{ inputs.version_tag }}-windows-x64-setup
+          path: dist/DegMill-${{ inputs.version_tag }}-windows-x64-setup.exe
 
   macos-arm64:
     name: macOS (Apple Silicon)

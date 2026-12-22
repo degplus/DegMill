@@ -18580,5 +18580,25 @@ Use Align to Anchor (Shift+F9) for 2 vectors, or Center in Model (F9).</translat
         <source>Starting DegMill...</source>
         <translation>Starting DegMill...</translation>
     </message>
+    <message>
+        <source>Optional project or vector file to open (.deg, .art, .dxf, .svg).</source>
+        <translation>Optional project or vector file to open (.deg, .art, .dxf, .svg).</translation>
+    </message>
+    <message>
+        <source>Open Project</source>
+        <translation>Open Project</translation>
+    </message>
+    <message>
+        <source>File does not exist: %1</source>
+        <translation>File does not exist: %1</translation>
+    </message>
+    <message>
+        <source>Expected a project file, not a directory: %1</source>
+        <translation>Expected a project file, not a directory: %1</translation>
+    </message>
+    <message>
+        <source>Unsupported file format &quot;%1&quot;. Supported formats: .deg, .art, .dxf, .svg.</source>
+        <translation>Unsupported file format &quot;%1&quot;. Supported formats: .deg, .art, .dxf, .svg.</translation>
+    </message>
 </context>
 </TS>
