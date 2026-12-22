@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Bilingual/trilingual (`EN`, `PT-BR`, `ES`) static **Privacy Policy** (`docs/privacy.html`) and **Terms of Service** (`docs/terms.html`) pages linked from the website footer and staged in the GitHub Pages workflow.
 
 ### Changed
+- Activated voluntary support channels in `docs/assets/site.js` (`Ko-fi`, `Stripe Pix BRL`, and `MetaMask EVM` across Ethereum, BNB Chain, Polygon, Base, Arbitrum, and Optimism) and enabled `ko_fi: degplus` in `.github/FUNDING.yml`.
 - Added direct per-OS `v1.0.0` binary download links (`.deb`, `.tar.gz`, Windows `.zip`, macOS `.zip`, and `SHA256SUMS.txt`) at the top and download table of `README.md`, in the OS-detected Hero CTA button, and in the `#downloads` cards of `docs/index.html` (`EN`, `PT-BR`, `ES`).
 - Separated **Website** and direct **Downloads (Releases)** links in `README.md` (with platform-specific release links and updated `Voluntary Support` wording).
 

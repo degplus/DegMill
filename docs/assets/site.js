@@ -1,12 +1,11 @@
 // Voluntary support channels shown on docs/support.html.
-// Fill in the URLs and EVM address once Stripe Pix/Ko-fi and MetaMask are finalized.
 const DEGMILL_SUPPORT_CONFIG = {
-  previewMode: true,     // keeps visual cards visible with "Coming soon" while links are blank
-  githubSponsorsUrl: "", // e.g. "https://github.com/sponsors/degplus"
-  kofiUrl: "",           // e.g. "https://ko-fi.com/degplus"
-  pixUrl: "",            // e.g. "https://buy.stripe.com/..." (BRL Pix Payment Link)
-  cryptoAddress: "",     // e.g. "0x..." (dedicated DegMill EVM / MetaMask address)
-  cryptoNetworks: "Ethereum • Polygon • Base • Arbitrum (ETH / USDC)"
+  previewMode: false,
+  githubSponsorsUrl: "",
+  kofiUrl: "https://ko-fi.com/degplus",
+  pixUrl: "https://buy.stripe.com/7sY5kD3DR0XD2lH8gu0kE01",
+  cryptoAddress: "0xAE42C87F0398ee75bec644909E9287f19C4FC16f",
+  cryptoNetworks: "Ethereum • BNB Chain • Polygon • Base • Arbitrum • Optimism (ETH / USDC / USDT)"
 };
 
 const SITE_I18N = {

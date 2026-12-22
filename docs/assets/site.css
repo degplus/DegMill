@@ -949,7 +949,8 @@ body[data-page="terms"] main {
 }
 
 .crypto-networks {
-  font-size: 0.78rem;
+  font-size: 0.70rem;
+  line-height: 1.45;
   font-weight: 600;
   color: var(--muted);
   margin: 0;
