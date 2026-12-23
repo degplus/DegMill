@@ -20,7 +20,7 @@ ctest --test-dir build --output-on-failure
 ./scripts/package_deb.sh
 ALLOW_DOWNLOAD_APPIMAGETOOL=1 ./scripts/package_appimage.sh
 ```
-The self-contained bundle is produced under `dist/DegMill-1.0.0-linux-x86_64/` (`degmill`, `DegMill.sh`, `lib/`, `plugins/`, `qt.conf`, `postp/`, `LICENSE`, `CNC_SAFETY.txt`, `THIRD_PARTY_LICENSES.txt`, `licenses/`) and verified for zero `libgsl`/`2geom`/`potrace`/`livarot` linkage. `./scripts/package_deb.sh` produces `dist/degmill_1.0.0_amd64.deb` installing into `/opt/degmill` with `/usr/bin/degmill`, `.deg` MIME association, and desktop menu integration. `./scripts/package_appimage.sh` wraps the bundle into `dist/DegMill-1.0.0-linux-x86_64.AppImage`.
+The self-contained bundle is produced under `dist/DegMill-1.0.1-linux-x86_64/` (`degmill`, `DegMill.sh`, `lib/`, `plugins/`, `qt.conf`, `postp/`, `LICENSE`, `CNC_SAFETY.txt`, `THIRD_PARTY_LICENSES.txt`, `licenses/`) and verified for zero `libgsl`/`2geom`/`potrace`/`livarot` linkage. `./scripts/package_deb.sh` produces `dist/degmill_1.0.1_amd64.deb` installing into `/opt/degmill` with `/usr/bin/degmill`, `.deg` MIME association, and desktop menu integration. `./scripts/package_appimage.sh` wraps the bundle into `dist/DegMill-1.0.1-linux-x86_64.AppImage`.
 
 ## 2. Windows (MSVC + vcpkg + `windeployqt6`)
 ### Dependencies (vcpkg manifest / classic)
@@ -38,7 +38,7 @@ windeployqt6 --release --no-translations dist\DegMill-windows-x64\DegMill.exe
 ```
 `LICENSE`, `CNC_SAFETY.txt`, `THIRD_PARTY_LICENSES.txt`, `licenses\`, `postp\*.degpost`, and vcpkg runtime DLLs (`TK*.dll`, `freetype.dll`, `sqlite3.dll`) sit cleanly beside `DegMill.exe`. To build the guided Inno Setup installer (`DegMill-<version>-windows-x64-setup.exe` with `.deg` file association and Start Menu/Desktop shortcuts):
 ```powershell
-iscc /DMyAppVersion=1.0.0 /DStageDir="$PWD\dist\DegMill-windows-x64" /DRepoRoot="$PWD" /DOutputDir="$PWD\dist" scripts\windows\degmill.iss
+iscc /DMyAppVersion=1.0.1 /DStageDir="$PWD\dist\DegMill-windows-x64" /DRepoRoot="$PWD" /DOutputDir="$PWD\dist" scripts\windows\degmill.iss
 ```
 
 ## 3. macOS (Apple Clang + Homebrew + `macdeployqt`)

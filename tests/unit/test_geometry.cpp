@@ -26694,7 +26694,7 @@ void TestGeometry::testPhase9C_RebrandingMigrationAndAboutDialog() {
 void TestGeometry::testPhase9E_NamespaceAndResourceHygiene() {
     // 1. Verify centralized BrandInfo metadata
     QCOMPARE(QString::fromLatin1(degmill::core::BrandInfo::kAppName), QStringLiteral("DegMill"));
-    QCOMPARE(QString::fromLatin1(degmill::core::BrandInfo::kVersion), QStringLiteral("1.0.0"));
+    QCOMPARE(QString::fromLatin1(degmill::core::BrandInfo::kVersion), QStringLiteral("1.0.1"));
 
     // Locate repository root safely from either project root or build/
     auto resolveRepoFile = [](const QString& relPath) -> QString {
@@ -28055,7 +28055,7 @@ void TestGeometry::testPhase10_3_ZeroGplAndPackagingMetadata() {
     QVERIFY(bugUrl.contains(QStringLiteral("template=bug_report.yml")));
     QVERIFY(bugUrl.contains(QStringLiteral("environment=")));
     QVERIFY(!bugUrl.contains(QStringLiteral("body=")));
-    QVERIFY(bugUrl.contains(QStringLiteral("1.0.0")));
+    QVERIFY(bugUrl.contains(QString::fromLatin1(core::BrandInfo::kVersion)));
     QVERIFY(QFile::exists(QStringLiteral("resources/branding/degmill.ico")));
     QVERIFY(QFile::exists(QStringLiteral("resources/branding/degmill.rc")));
     QVERIFY(QFile::exists(QStringLiteral("resources/branding/degmill.icns")));
@@ -28391,7 +28391,7 @@ void TestGeometry::testPhase12_2_AboutLinksStartViewAndHelpMenu() {
         QVERIFY2(copyBtn != nullptr, "AboutDialog must include Copy System Info button");
         copyBtn->click();
         const QString clip = QApplication::clipboard() ? QApplication::clipboard()->text() : QString();
-        QVERIFY(clip.contains(QStringLiteral("DegMill v1.0.0")));
+        QVERIFY(clip.contains(QStringLiteral("DegMill v") + QString::fromLatin1(core::BrandInfo::kVersion)));
         QVERIFY(clip.contains(QStringLiteral("OpenGL: TestGL 4.6")));
     }
 

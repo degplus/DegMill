@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-23
+
 ### Added
 - Cross-platform startup file opening for `.deg`, `.art`, `.dxf`, and `.svg` via CLI positional argument and macOS `QFileOpenEvent` (`StartupFileHelper.hpp`, `src/main.cpp`, `MainWindow::openFileFromShell`), with macOS `CFBundleDocumentTypes` in `docs/packaging/Info.plist.in` and Linux `shared-mime-info` rules in `docs/packaging/degmill.xml`.
 - Guided Windows `x64` Inno Setup installer (`scripts/windows/degmill.iss`) generating `DegMill-<version>-windows-x64-setup.exe` in `.github/workflows/build-release.yml` with per-user or system-wide installation, Start Menu/Desktop shortcuts, and `.deg` file association.

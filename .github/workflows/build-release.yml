@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version_tag:
-        description: "Bundle version label (e.g. 1.0.0)"
+        description: "Bundle version label (e.g. 1.0.1)"
         required: true
-        default: "1.0.0"
+        default: "1.0.1"
         type: string
       build_linux:
         description: "Build Linux x86_64 portable bundle"

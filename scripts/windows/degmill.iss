@@ -2,7 +2,7 @@
 ; Copyright (C) 2026 DegPlus
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.0.0"
+  #define MyAppVersion "1.0.1"
 #endif
 #ifndef StageDir
   #error "StageDir must be passed via /DStageDir=..."

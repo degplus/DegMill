@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.0.1}"
 ARCH="${ARCH:-x86_64}"
 BUNDLE_NAME="${BUNDLE_NAME:-DegMill-${VERSION}-linux-${ARCH}}"
 DIST_ROOT="${DIST_ROOT:-$ROOT_DIR/dist}"

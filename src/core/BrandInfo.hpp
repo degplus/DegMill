@@ -8,7 +8,7 @@ namespace degmill::core {
 struct BrandInfo {
     static constexpr const char* kAppName = "DegMill";
     static constexpr const char* kDesktopId = "degmill";
-    static constexpr const char* kVersion = "1.0.0";
+    static constexpr const char* kVersion = "1.0.1";
     static constexpr const char* kTagline = "Artistic 2.5D/3D CAD/CAM";
     static constexpr const char* kOrgName = "";
     static constexpr const char* kLicenseSummary =

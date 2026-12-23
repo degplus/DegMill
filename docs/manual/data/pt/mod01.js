@@ -29,7 +29,7 @@ registerDegMillManualModule("pt", {
 sha256sum -c SHA256SUMS.txt --ignore-missing
 
 # Verificação SHA-256 no Windows PowerShell
-Get-FileHash DegMill-1.0.0-windows-x64.zip -Algorithm SHA256</code></pre>
+Get-FileHash DegMill-1.0.1-windows-x64-setup.exe -Algorithm SHA256</code></pre>
             <ul>
               <li><strong>Linux:</strong> Instale pelo repositório APT assinado (<code>sudo apt install degmill</code>) ou pacote <code>.deb</code> avulso, execute o <code>.AppImage</code> universal (qualquer distro; marque como executável e abra), ou extraia o pacote portátil <code>.tar.gz</code> (opcional <code>./install-desktop.sh</code> para atalho e associação de arquivos <code>.deg</code>).</li>
               <li><strong>Windows:</strong> Execute o instalador guiado <code>-setup.exe</code> (cria atalhos no Menu Iniciar/Área de Trabalho e associa arquivos <code>.deg</code>) ou extraia o <code>.zip</code> portátil. Builds GPL comunitários sem certificado EV comercial podem exibir <em>"O Windows protegeu o computador"</em> no SmartScreen: confira o SHA-256 e clique em <strong>Mais informações → Executar assim mesmo</strong>.</li>

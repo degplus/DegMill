@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="${BUILD_DIR:-$ROOT_DIR/build}"
 DIST_ROOT="${DIST_ROOT:-$ROOT_DIR/dist}"
-BUNDLE_NAME="${BUNDLE_NAME:-DegMill-1.0.0-linux-x86_64}"
+BUNDLE_NAME="${BUNDLE_NAME:-DegMill-1.0.1-linux-x86_64}"
 STAGE_DIR="$DIST_ROOT/$BUNDLE_NAME"
 
 echo "==> Packaging DegMill Linux portable bundle into: $STAGE_DIR"

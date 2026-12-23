@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(DegMill
-    VERSION 1.0.0
+    VERSION 1.0.1
     DESCRIPTION "Lightweight 2.5D/3D Artistic CAD/CAM software"
     LANGUAGES C CXX
 )

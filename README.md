@@ -4,7 +4,7 @@
   <p><strong>Free &amp; Open-Source Artistic 2.5D / 3D CAD/CAM Software for CNC Woodworking, Carving &amp; Relief</strong></p>
 
   <p>
-    <a href="https://github.com/degplus/DegMill/releases"><img src="https://img.shields.io/badge/version-v1.0.0-D97724?style=flat-square" alt="Version v1.0.0" /></a>
+    <a href="https://github.com/degplus/DegMill/releases"><img src="https://img.shields.io/badge/version-v1.0.1-D97724?style=flat-square" alt="Version v1.0.1" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-2563EB?style=flat-square" alt="License GPL-3.0-or-later" /></a>
     <img src="https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-3F3F46?style=flat-square" alt="Platforms" />
     <img src="https://img.shields.io/badge/C%2B%2B20%20%2F%20Qt%206-Native%20Desktop-16A34A?style=flat-square" alt="Native C++20 and Qt 6" />
@@ -20,11 +20,11 @@
   </p>
 
   <p>
-    <strong>Direct Download (v1.0.0):</strong>
-    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb">Linux (.deb)</a> •
-    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-linux-x86_64.tar.gz">Linux (.tar.gz)</a> •
-    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip">Windows (x64 .zip)</a> •
-    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip">macOS (arm64 .zip, Experimental)</a>
+    <strong>Direct Download (v1.0.1):</strong>
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.1/degmill_1.0.1_amd64.deb">Linux (.deb)</a> •
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-linux-x86_64.AppImage">Linux (.AppImage)</a> •
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-windows-x64-setup.exe">Windows (.exe)</a> •
+    <a href="https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-macos.zip">macOS (arm64 .zip, Experimental)</a>
   </p>
 </div>
 
@@ -77,17 +77,18 @@
 
 ## Downloads & Verification
 
-Choose your operating system below to download **`DegMill v1.0.0`** directly (see the [DegMill Website](https://degplus.github.io/DegMill/) for feature overview and the [Online User Manual](https://degplus.github.io/DegMill/manual/?lang=en)):
+Choose your operating system below to download **`DegMill v1.0.1`** directly (see the [DegMill Website](https://degplus.github.io/DegMill/) for feature overview and the [Online User Manual](https://degplus.github.io/DegMill/manual/?lang=en)):
 
-| Operating System | Package / Format | Direct Download (`v1.0.0`) | Notes |
+| Operating System | Package / Format | Direct Download (`v1.0.1`) | Notes |
 | :--- | :--- | :--- | :--- |
-| **Linux (`x86_64`)** | `.deb` (Ubuntu / Debian / LinuxCNC) | [degmill_1.0.0_amd64.deb](https://github.com/degplus/DegMill/releases/download/v1.0.0/degmill_1.0.0_amd64.deb) | Recommended for Debian/Ubuntu/LinuxCNC (or use the APT repo below for auto-updates) |
-| **Linux (`x86_64`)** | Portable `.tar.gz` | [DegMill-1.0.0-linux-x86_64.tar.gz](https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-linux-x86_64.tar.gz) | Self-contained archive, extract and run |
-| **Windows (`x64`)** | Portable `.zip` | [DegMill-1.0.0-windows-x64.zip](https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-windows-x64.zip) | Includes Qt 6, OpenCASCADE, MSVC & OpenMP runtimes |
-| **macOS (`Apple Silicon`)** | Unsigned `.app` (`.zip`) — *Experimental* | [DegMill-1.0.0-macos.zip](https://github.com/degplus/DegMill/releases/download/v1.0.0/DegMill-1.0.0-macos.zip) | Built & unit-tested in CI; community-tested |
+| **Linux (`x86_64`)** | `.deb` (Ubuntu / Debian / LinuxCNC) | [degmill_1.0.1_amd64.deb](https://github.com/degplus/DegMill/releases/download/v1.0.1/degmill_1.0.1_amd64.deb) | Recommended for Debian/Ubuntu/LinuxCNC (or use the APT repo below for auto-updates) |
+| **Linux (`x86_64`)** | Universal `.AppImage` | [DegMill-1.0.1-linux-x86_64.AppImage](https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-linux-x86_64.AppImage) | Single-file executable for Fedora, Arch, openSUSE, and other distros |
+| **Linux (`x86_64`)** | Portable `.tar.gz` | [DegMill-1.0.1-linux-x86_64.tar.gz](https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-linux-x86_64.tar.gz) | Self-contained archive, extract and run |
+| **Windows (`x64`)** | Guided Installer (`.exe`) | [DegMill-1.0.1-windows-x64-setup.exe](https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-windows-x64-setup.exe) | Recommended for Windows 10/11 (shortcuts + `.deg` file association) |
+| **Windows (`x64`)** | Portable `.zip` | [DegMill-1.0.1-windows-x64.zip](https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-windows-x64.zip) | Includes Qt 6, OpenCASCADE, MSVC & OpenMP runtimes |
+| **macOS (`Apple Silicon`)** | Unsigned `.app` (`.zip`) — *Experimental* | [DegMill-1.0.1-macos.zip](https://github.com/degplus/DegMill/releases/download/v1.0.1/DegMill-1.0.1-macos.zip) | Built & unit-tested in CI; community-tested |
 
-- **Integrity Checksums:** [SHA256SUMS.txt](https://github.com/degplus/DegMill/releases/download/v1.0.0/SHA256SUMS.txt) • **Release Notes & All Assets:** [GitHub Releases (`latest`)](https://github.com/degplus/DegMill/releases/latest)
-- **Next Release Packaging (`v1.0.1+`):** Guided Windows installer (`-setup.exe` with `.deg` file association) and universal Linux `.AppImage` are integrated into the release workflow and automatically promoted on the [DegMill Website](https://degplus.github.io/DegMill/#downloads) once published.
+- **Integrity Checksums:** [SHA256SUMS.txt](https://github.com/degplus/DegMill/releases/download/v1.0.1/SHA256SUMS.txt) • **Release Notes & All Assets:** [GitHub Releases (`latest`)](https://github.com/degplus/DegMill/releases/latest)
 
 > **macOS (`Apple Silicon` — Experimental / Community-Tested):** Built and verified against automated CI unit tests (`GeometryUnitTest`), but not yet manually tested on physical Mac hardware. Community test reports and feedback on [GitHub Discussions](https://github.com/degplus/DegMill/discussions) or [Issues](https://github.com/degplus/DegMill/issues) are very welcome.
 
@@ -105,7 +106,7 @@ sudo apt update && sudo apt install degmill
 
 DegMill is an independent open-source release without paid commercial code-signing certificates:
 
-- **Windows (`SmartScreen`):** On early downloads, Microsoft Defender SmartScreen may display *"Windows protected your PC"*. Verify the archive hash against `SHA256SUMS.txt` (`Get-FileHash DegMill-1.0.0-windows-x64.zip -Algorithm SHA256`) and click **More info** → **Run anyway**.
+- **Windows (`SmartScreen`):** On early downloads, Microsoft Defender SmartScreen may display *"Windows protected your PC"*. Verify the installer or archive hash against `SHA256SUMS.txt` (`Get-FileHash DegMill-1.0.1-windows-x64-setup.exe -Algorithm SHA256`) and click **More info** → **Run anyway**.
 - **macOS (`Gatekeeper`):** On first launch of an unsigned `.app` bundle, use **Right-Click → Open**, or clear the quarantine attribute in Terminal (`xattr -dr com.apple.quarantine DegMill.app`).
 
 ---
